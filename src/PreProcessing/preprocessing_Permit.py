@@ -127,6 +127,11 @@ dynamic_cat_cols = [
 # included because they are mostly identifiers / duplicated
 # linked-object information and can create very high
 # cardinality in the MDP/RDDL encoding.
+#
+# Per-case identifiers ("travel permit number", "DeclarationNumber_0",
+# "RfpNumber_0") are excluded as well: they take almost one value per
+# case, carry no information as a distance, do not generalise to the
+# test set and, once label-encoded, dominated the k-means clustering.
 # ------------------------------------------------------------
 
 static_cat_cols = [
@@ -140,15 +145,9 @@ static_cat_cols = [
 
     "Permit",
 
-    "travel permit number",
-
     "BudgetNumber",
 
     "Overspent",
-
-    "DeclarationNumber_0",
-
-    "RfpNumber_0",
 
     "Cost Type_0",
 

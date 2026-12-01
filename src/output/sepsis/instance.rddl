@@ -13,7 +13,7 @@ instance mdp_process_inst {
     init-state {
         s0 = true;
 
-        diagnostic-art-astrup = false;
+        diagnostic-art-astrup = true;
         diagnostic-blood = true;
         diagnostic-ecg = true;
         diagnostic-ic = true;
@@ -24,8 +24,8 @@ instance mdp_process_inst {
         diagnostic-urinary-culture = true;
         diagnostic-urinary-sediment = true;
         diagnostic-xthorax = true;
-        disfunc-org = false;
-        hypotensie = false;
+        disfunc-org = true;
+        hypotensie = true;
         hypoxie = false;
         infection-suspected = true;
         infusion = true;
@@ -47,15 +47,15 @@ instance mdp_process_inst {
         leucocytes-high = false;
         leucocytes-low = true;
         leucocytes-medium = false;
-        execution-time-minutes-high = false;
-        execution-time-minutes-low = false;
-        execution-time-minutes-medium = true;
-        remaining-time-minutes-high = true;
+        remaining-time-minutes-high = false;
         remaining-time-minutes-low = false;
-        remaining-time-minutes-medium = false;
+        remaining-time-minutes-medium = true;
+        execution-time-minutes-high = false;
+        execution-time-minutes-low = true;
+        execution-time-minutes-medium = false;
     };
 
     max-nondef-actions = 1;
-    horizon = 40;
+    horizon = 20;
     discount = 1.0;
 }

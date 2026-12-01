@@ -129,27 +129,23 @@ dynamic_cat_cols = [
 #
 # These are case-level attributes.
 #
-# We keep the attributes that identify the declaration/permit
-# context but avoid unnecessary duplicated identifiers.
+# We keep the attributes that describe the declaration/permit
+# context. Per-case identifiers ("DeclarationNumber",
+# "Permit travel permit number", "travel permit number",
+# "Permit ID", "Permit id") are excluded: they take almost one
+# value per case, carry no information as a distance, do not
+# generalise to the test set and, once label-encoded, dominated
+# the k-means clustering.
 # ------------------------------------------------------------
 
 static_cat_cols = [
 
-    # Declaration
-    "DeclarationNumber",
-
     # Permit
-    "Permit travel permit number",
-    "travel permit number",
-
     "Permit TaskNumber",
     "Permit BudgetNumber",
     "Permit ProjectNumber",
 
     "Permit OrganizationalEntity",
-
-    "Permit ID",
-    "Permit id",
 
     "BudgetNumber",
 

@@ -30,6 +30,12 @@ from ProcessPilot.dataset_manager.DatasetManager import *
 from ProcessPilot.src.utils import *                             
 from ProcessPilot.src.MDP_functions import *                    
 
+# Columns computed on the WHOLE case (remaining time until the end, total case
+# duration): they use information from the future, so they must never define
+# the MDP state. They are kept (unscaled, in minutes) only to build the reward
+# and are reported per abstract state in mdp_states_described.csv.
+REWARD_COLS = ["remaining_time_minutes", "execution_time_minutes"]
+
 SEED = 0
 np.random.seed(SEED)
 random.seed(SEED)
@@ -52,6 +58,17 @@ class MDPDiscovery:
 
         # ---- load & clean the log ----
         self.df, self.dataset_manager = get_real_data(dataset)
+
+        # Ignore attributes listed in dataset_confs but no longer produced by the
+        # preprocessing (e.g. case identifiers removed from Permit / intDecl).
+        dm = self.dataset_manager
+        for cols in (dm.static_cat_cols, dm.static_num_cols, dm.dynamic_num_cols, dm.dynamic_cat_cols):
+            missing = [c for c in cols if c not in self.df.columns and c != dm.activity_col]
+            for c in missing:
+                cols.remove(c)
+            if missing:
+                print(f"Ignoring attributes not present in the log: {missing}")
+
         self.config = DatasetMDP(dataset, self.df, self.dataset_manager)
         self.df = self.config.df
         self.all_cases = self.config.all_cases
@@ -62,6 +79,13 @@ class MDPDiscovery:
 
         self.df = self.config.cut_at_terminal_states(self.df, self.dataset_manager)
         self.df_readable = self.df.copy()
+
+        # ---- reward-only columns: out of the state, not scaled, not clustered ----
+        self.reward_cols = [c for c in REWARD_COLS if c in self.df.columns]
+        for col in REWARD_COLS:
+            for cols in (self.dataset_manager.dynamic_num_cols, self.dataset_manager.static_num_cols):
+                if col in cols:
+                    cols.remove(col)
 
         if self.dataset == "bpic2012_accepted":
             bins = [-float("inf"), 6000, 15000, float("inf")]
@@ -137,7 +161,18 @@ class MDPDiscovery:
                 if self.state_abstraction == "partial_k_means"
                 else self.state_cols_simulation
             )
-            self.df, self.kmeanModel = k_means(self.df, self.clustering_state_cols, self.k)
+            # Label-encoded columns (categoricals with > 100 values) hold integers
+            # 0..N-1 that are not scaled: with variance ~N^2/12 they would dominate
+            # k-means, and since they are usually case-level attributes the cluster
+            # would stay constant along a case -> deterministic transitions.
+            # Standardise them on a copy used only for clustering.
+            df_clust = self.df[self.clustering_state_cols].copy()
+            for col in self.embedding_cols:
+                if col in df_clust.columns:
+                    std = df_clust[col].std()
+                    df_clust[col] = (df_clust[col] - df_clust[col].mean()) / (std if std > 0 else 1.0)
+            df_clust, self.kmeanModel = k_means(df_clust, self.clustering_state_cols, self.k)
+            self.df["cluster"] = df_clust["cluster"].to_numpy()
             self.state_cols = (
                 ["last_action", "cluster"] + self.control_flow_var
                 if self.state_abstraction == "partial_k_means"
@@ -312,6 +347,7 @@ class MDPDiscovery:
             + self.onehot_cols
             + list(self.embedding_cols.keys())
             + self.numeric_cols
+            + self.reward_cols
         )
 
         summary = (

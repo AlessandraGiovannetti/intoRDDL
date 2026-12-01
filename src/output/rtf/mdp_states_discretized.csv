@@ -1,122 +1,110 @@
-state,last_action_name,article,vehicleClass,lastSent,notificationType,dismissal,amount,points,expense,execution_time_minutes,remaining_time_minutes,initial
-0,start,157.0,A,,,,low,medium,low,low,medium,True
-1,Create Fine,157.0,A,,,,low,medium,low,low,medium,False
-2,Send Fine,157.0,A,,,,low,medium,medium,high,high,False
-3,Insert Fine Notification,157.0,A,P,P,,low,medium,medium,high,high,False
-4,Add penalty,157.0,A,P,P,,high,medium,medium,high,high,False
-5,Send for Credit Collection,157.0,A,P,P,,high,medium,medium,high,low,False
-6,archive_application,157.0,A,P,P,,medium,medium,low,low,low,False
-7,Payment,157.0,A,,,,low,medium,low,low,low,False
-8,start,157.0,A,,,,low,medium,low,low,medium,True
-9,Create Fine,157.0,A,,,,low,medium,low,low,medium,False
-10,Send Fine,157.0,A,,,,low,medium,medium,medium,high,False
-11,Insert Fine Notification,157.0,A,N,P,,low,medium,medium,high,high,False
-12,Add penalty,157.0,A,N,P,,medium,medium,medium,high,high,False
-13,Send for Credit Collection,157.0,A,N,P,,medium,medium,medium,high,low,False
-14,archive_application,157.0,A,,P,,medium,medium,low,low,low,False
-15,Payment,157.0,A,,,,low,medium,low,low,low,False
-16,start,157.0,A,,,,low,low,low,low,medium,True
-17,Create Fine,157.0,A,,,,low,low,low,low,medium,False
-18,Send Fine,157.0,A,,,,low,low,medium,medium,high,False
-19,Insert Fine Notification,157.0,A,N,P,,low,low,medium,high,high,False
-20,Add penalty,157.0,A,N,P,,medium,low,medium,medium,high,False
-21,Send for Credit Collection,157.0,A,N,P,,medium,low,medium,high,low,False
-22,archive_application,157.0,A,,P,,low,low,low,low,low,False
-23,Payment,157.0,A,,,,low,low,low,low,low,False
-24,start,157.0,A,,,,low,medium,low,low,medium,True
-25,Create Fine,157.0,A,,,,low,medium,low,low,medium,False
-26,Send Fine,157.0,A,,,,low,medium,medium,high,high,False
-27,Insert Fine Notification,157.0,A,P,P,,low,medium,medium,high,high,False
-28,Add penalty,157.0,A,P,P,,medium,medium,medium,high,high,False
-29,Send for Credit Collection,157.0,A,P,P,,medium,medium,medium,high,low,False
-30,archive_application,157.0,A,P,P,,medium,medium,low,low,low,False
-31,Payment,157.0,A,,,,low,low,low,low,low,False
-32,Insert Date Appeal to Prefecture,157.0,A,P,P,,low,medium,high,medium,medium,False
-33,Send Appeal to Prefecture,157.0,A,P,P,,medium,medium,high,medium,low,False
-34,Receive Result Appeal from Prefecture,157.0,A,P,P,,medium,medium,high,medium,low,False
-35,Notify Result Appeal to Offender,157.0,A,P,P,,medium,high,high,medium,low,False
-36,Insert Date Appeal to Prefecture,157.0,A,P,P,,low,medium,high,medium,medium,False
-37,Send Appeal to Prefecture,157.0,A,P,P,,medium,high,high,medium,medium,False
-38,Receive Result Appeal from Prefecture,157.0,A,P,P,,medium,medium,high,medium,low,False
-39,Notify Result Appeal to Offender,157.0,A,P,P,,medium,high,high,medium,low,False
-40,Insert Date Appeal to Prefecture,157.0,A,P,P,,low,low,high,medium,high,False
-41,Send Appeal to Prefecture,157.0,A,P,P,,low,low,high,high,medium,False
-42,Receive Result Appeal from Prefecture,157.0,A,P,P,,medium,low,high,high,medium,False
-43,Notify Result Appeal to Offender,157.0,A,P,P,,medium,low,high,high,medium,False
-44,Insert Date Appeal to Prefecture,157.0,A,P,P,,low,high,high,high,high,False
-45,Send Appeal to Prefecture,157.0,A,P,P,,medium,medium,high,high,medium,False
-46,Receive Result Appeal from Prefecture,157.0,A,P,P,,medium,high,high,high,medium,False
-47,Notify Result Appeal to Offender,157.0,A,P,P,,medium,high,high,high,medium,False
-48,Appeal to Judge,157.0,A,P,P,,high,high,medium,high,high,False
-49,Add penalty,158.0,A,N,P,,high,high,medium,medium,high,False
-50,Payment,7.0,A,,P,,high,medium,low,low,low,False
-51,archive_application,158.0,A,N,P,,high,high,low,low,low,False
-52,Send for Credit Collection,158.0,A,N,P,,high,high,medium,high,low,False
-53,Insert Date Appeal to Prefecture,142.0,A,N,P,,high,high,high,medium,high,False
-54,Send Appeal to Prefecture,142.0,A,N,P,,high,high,high,high,medium,False
-55,start,7.0,A,,,,low,medium,low,low,medium,True
-56,Create Fine,7.0,A,,,,low,medium,low,low,medium,False
-57,Payment,7.0,A,,,,medium,medium,low,low,low,False
-58,archive_application,7.0,A,,P,,medium,medium,low,low,low,False
-59,start,142.0,A,,,,medium,high,low,low,high,True
-60,Create Fine,142.0,A,,,,medium,high,low,low,high,False
-61,Send Fine,142.0,A,,,,high,high,medium,medium,high,False
-62,Insert Fine Notification,142.0,A,N,P,,high,high,medium,medium,high,False
-63,Add penalty,142.0,A,N,P,,high,high,medium,medium,high,False
-64,Payment,7.0,A,,,,high,high,low,low,low,False
-65,Send for Credit Collection,142.0,A,N,P,,high,high,medium,high,low,False
-66,archive_application,142.0,A,N,P,,high,high,low,low,low,False
-67,start,158.0,A,,,,medium,medium,low,low,medium,True
-68,Create Fine,158.0,A,,,,medium,medium,low,low,medium,False
-69,Send Fine,158.0,A,,,,medium,medium,medium,medium,high,False
-70,Insert Fine Notification,158.0,A,N,P,,medium,medium,medium,medium,high,False
-71,start,7.0,A,,,,medium,high,low,low,medium,True
-72,Create Fine,7.0,A,,,,medium,high,low,low,medium,False
-73,Send Fine,158.0,A,,,,medium,high,medium,medium,high,False
-74,Insert Fine Notification,158.0,A,P,P,,medium,high,medium,high,high,False
-75,Add penalty,158.0,A,P,P,,high,high,medium,high,high,False
-76,Payment,7.0,A,,,,medium,medium,low,low,low,False
-77,archive_application,7.0,A,,P,,high,high,low,low,low,False
-78,start,158.0,A,,,,low,low,low,low,medium,True
-79,Create Fine,158.0,A,,,,low,low,low,low,medium,False
-80,Send Fine,158.0,A,,,,low,low,medium,medium,high,False
-81,Insert Fine Notification,158.0,A,N,P,,low,low,medium,medium,high,False
-82,Add penalty,158.0,A,N,P,,high,low,medium,medium,medium,False
-83,Send for Credit Collection,158.0,A,N,P,,high,low,medium,high,low,False
-84,archive_application,158.0,A,N,P,,medium,low,low,low,low,False
-85,Send Fine,158.0,A,,,,low,high,medium,high,high,False
-86,Insert Fine Notification,158.0,A,P,P,,low,high,medium,high,high,False
-87,Add penalty,158.0,A,P,P,,high,high,medium,high,high,False
-88,Send for Credit Collection,158.0,A,P,P,,high,medium,medium,high,low,False
-89,Send for Credit Collection,158.0,A,P,P,,high,high,medium,high,low,False
-90,Receive Result Appeal from Prefecture,142.0,A,N,P,,high,high,high,medium,medium,False
-91,Notify Result Appeal to Offender,142.0,A,N,P,,high,high,high,high,medium,False
-92,Insert Date Appeal to Prefecture,142.0,A,N,P,,high,high,high,medium,high,False
-93,Send Appeal to Prefecture,142.0,A,N,P,,high,high,high,medium,high,False
-94,start,158.0,A,,,,low,low,low,low,medium,True
-95,Create Fine,158.0,A,,,,low,low,low,low,medium,False
-96,Send Fine,158.0,A,,,,low,low,medium,medium,high,False
-97,Insert Fine Notification,158.0,A,N,P,,low,low,medium,medium,high,False
-98,Add penalty,158.0,A,N,P,,high,low,medium,medium,medium,False
-99,Send for Credit Collection,158.0,A,N,P,,high,low,medium,high,low,False
-100,archive_application,158.0,A,N,P,,medium,low,low,low,low,False
-101,Payment,158.0,A,,,,low,low,low,low,low,False
-102,Insert Date Appeal to Prefecture,7.0,A,N,P,,medium,low,high,medium,medium,False
-103,Send Appeal to Prefecture,7.0,A,N,P,,medium,low,high,medium,low,False
-104,Receive Result Appeal from Prefecture,7.0,A,N,P,,high,low,high,medium,low,False
-105,Notify Result Appeal to Offender,7.0,A,N,P,,high,low,high,medium,low,False
-106,Payment,7.0,A,,,,low,low,low,low,low,False
-107,Receive Result Appeal from Prefecture,142.0,A,P,P,,high,high,high,high,high,False
-108,Notify Result Appeal to Offender,142.0,A,N,P,,high,high,high,high,high,False
-109,Insert Date Appeal to Prefecture,7.0,A,N,P,,medium,low,high,medium,high,False
-110,Send Appeal to Prefecture,7.0,A,N,P,,high,low,high,medium,medium,False
-111,Receive Result Appeal from Prefecture,7.0,A,N,P,,high,low,high,medium,medium,False
-112,Notify Result Appeal to Offender,7.0,A,N,P,,high,low,high,medium,low,False
-113,Insert Date Appeal to Prefecture,158.0,A,P,P,,high,high,high,high,high,False
-114,Send Appeal to Prefecture,158.0,A,P,P,,high,high,high,high,high,False
-115,Receive Result Appeal from Prefecture,158.0,A,P,P,,high,high,high,high,medium,False
-116,Notify Result Appeal to Offender,158.0,A,P,P,,high,high,high,high,medium,False
-117,Insert Date Appeal to Prefecture,7.0,A,N,P,,medium,low,high,medium,medium,False
-118,Send Appeal to Prefecture,7.0,A,N,P,,medium,low,high,medium,medium,False
-119,Receive Result Appeal from Prefecture,7.0,A,N,P,,high,low,high,medium,low,False
-120,Notify Result Appeal to Offender,7.0,A,N,P,,high,low,high,medium,low,False
+state,last_action_name,article,vehicleClass,lastSent,notificationType,dismissal,amount,points,expense,remaining_time_minutes,execution_time_minutes,initial
+0,start,157.0,A,,,,low,0.0186308599048112,low,medium,low,True
+1,Create Fine,157.0,A,,,,low,0.0186308599048112,low,medium,low,False
+2,Send Fine,157.0,A,,,,low,0.0196122725592475,medium,high,medium,False
+3,Insert Fine Notification,157.0,A,P,P,,low,0.0051229908881154,high,high,high,False
+4,Add penalty,157.0,A,P,P,,medium,0.0040903936497651,high,medium,high,False
+5,Send for Credit Collection,157.0,A,P,P,,medium,0.0051205339163454,high,low,high,False
+6,archive_application,157.0,A,P,P,,medium,0.0040154126951936,high,low,high,False
+7,Payment,157.0,A,P,P,,medium,0.0020748844666603,high,low,low,False
+8,Payment,157.0,A,,,,low,0.0003382949932341,low,low,low,False
+9,archive_application,157.0,A,,,,low,0.0,low,low,low,False
+10,Insert Date Appeal to Prefecture,157.0,A,P,P,,low,0.0,high,medium,medium,False
+11,Send Appeal to Prefecture,157.0,A,P,P,,low,0.0070175438596491,high,medium,medium,False
+12,Receive Result Appeal from Prefecture,157.0,A,P,P,,medium,0.0,high,medium,medium,False
+13,Notify Result Appeal to Offender,157.0,A,P,P,,medium,0.0,high,medium,high,False
+14,Payment,157.0,A,,,,low,0.0024375380865326,medium,low,low,False
+15,archive_application,157.0,A,,,,low,0.0055463117027176,medium,low,low,False
+16,Add penalty,158.0,A,N,P,,medium,0.1000748422965893,medium,medium,medium,False
+17,Send for Credit Collection,158.0,A,N,P,,medium,0.1137216738495759,medium,low,high,False
+18,archive_application,158.0,A,N,P,,medium,0.0960359624029423,medium,low,medium,False
+19,Insert Date Appeal to Prefecture,157.0,A,,,,low,0.0,high,medium,medium,False
+20,Appeal to Judge,157.0,A,P,P,,medium,0.125,medium,high,high,False
+21,Payment,158.0,A,N,P,,medium,0.0522088353413654,medium,low,low,False
+22,start,7.0,A,,,,low,0.0142215946341217,low,medium,low,True
+23,Create Fine,7.0,A,,,,low,0.0142215946341217,low,medium,low,False
+24,Payment,7.0,A,,,,low,0.000256970319928,low,low,low,False
+25,archive_application,7.0,A,,,,low,0.0,low,low,low,False
+26,Insert Fine Notification,158.0,A,N,P,,medium,0.1266887357967254,medium,high,medium,False
+27,Send Fine,158.0,A,,,,low,0.0193905817174515,low,high,low,False
+28,Insert Fine Notification,7.0,A,,P,,low,0.0,high,high,high,False
+29,Insert Fine Notification,180.0,A,C,P,,low,0.0119402985074626,low,high,low,False
+30,Add penalty,180.0,A,C,P,,medium,0.0,low,medium,low,False
+31,Send for Credit Collection,180.0,A,C,P,,medium,0.0,low,low,medium,False
+32,Insert Date Appeal to Prefecture,142.0,A,N,P,,medium,0.1403508771929824,high,medium,low,False
+33,Send Appeal to Prefecture,142.0,A,N,P,,medium,0.1032258064516129,high,medium,medium,False
+34,start,180.0,A,,,,high,0.0,low,high,low,True
+35,Create Fine,180.0,A,,,,high,0.0,low,high,low,False
+36,Send Fine,180.0,A,,,,high,0.0,low,high,medium,False
+37,Insert Fine Notification,180.0,A,N,P,,high,0.0075757575757575,low,high,medium,False
+38,Add penalty,193.0,A,C,P,,high,0.0,low,high,medium,False
+39,Send for Credit Collection,193.0,A,N,P,,high,0.0,low,low,high,False
+40,archive_application,193.0,A,C,P,,high,0.0,low,low,medium,False
+41,Send Fine,142.0,A,,,,medium,0.133054198650849,medium,medium,low,False
+42,Add penalty,142.0,A,N,P,,high,0.1547453381575285,medium,medium,medium,False
+43,Send for Credit Collection,142.0,A,N,P,,high,0.1501436781609195,medium,low,high,False
+44,archive_application,142.0,A,N,P,,high,0.1541447186027169,medium,low,medium,False
+45,start,193.0,A,,,,high,0.0,low,high,medium,True
+46,Create Fine,193.0,A,,,,high,0.0,low,high,medium,False
+47,Send Fine,193.0,A,,,,high,0.0,low,high,medium,False
+48,Insert Fine Notification,193.0,A,C,P,,high,0.0,low,high,medium,False
+49,Send Fine,158.0,A,,,,low,0.0083207261724659,medium,medium,low,False
+50,Insert Fine Notification,158.0,A,N,P,,low,0.0196165849308961,medium,high,medium,False
+51,Add penalty,158.0,A,N,P,,medium,0.0165124296860823,medium,medium,medium,False
+52,Send for Credit Collection,158.0,A,N,P,,medium,0.0164061633965192,medium,low,high,False
+53,archive_application,158.0,A,N,P,,medium,0.0165124296860823,medium,low,medium,False
+54,Payment,142.0,A,N,P,,high,0.1543681085665818,medium,low,low,False
+55,Insert Fine Notification,157.0,A,N,P,,low,0.0,medium,high,medium,False
+56,Add penalty,157.0,A,N,P,,low,0.0,medium,medium,medium,False
+57,Send for Credit Collection,157.0,A,N,P,,low,0.0,medium,low,high,False
+58,archive_application,157.0,A,N,P,,low,0.0,medium,low,medium,False
+59,Insert Date Appeal to Prefecture,193.0,A,N,P,,high,0.0,low,high,high,False
+60,Send Appeal to Prefecture,116.0,A,N,P,,high,0.0,medium,high,high,False
+61,Payment,193.0,A,C,P,,high,0.0,low,low,low,False
+62,Receive Result Appeal from Prefecture,158.0,A,P,P,,medium,0.1860465116279069,high,medium,medium,False
+63,Notify Result Appeal to Offender,158.0,A,P,P,,medium,0.2025316455696202,high,medium,medium,False
+64,Insert Date Appeal to Prefecture,158.0,A,,,,low,0.25,low,low,low,False
+65,Send Appeal to Prefecture,180.0,A,,,,low,0.0,low,low,low,False
+66,Payment,7.0,A,N,P,,medium,0.0151728013486934,medium,low,low,False
+67,Payment,157.0,A,N,P,,low,0.0,medium,low,low,False
+68,Insert Date Appeal to Prefecture,7.0,A,N,P,,low,0.0,high,medium,low,False
+69,Send Appeal to Prefecture,7.0,A,N,P,,medium,0.0,high,medium,low,False
+70,Receive Result Appeal from Prefecture,7.0,A,N,P,,medium,0.0,high,medium,low,False
+71,Notify Result Appeal to Offender,7.0,A,N,P,,medium,0.0,high,low,low,False
+72,Insert Fine Notification,180.0,A,C,P,,low,0.0172413793103448,low,medium,low,False
+73,Add penalty,180.0,A,C,P,,medium,0.0,low,low,low,False
+74,Appeal to Judge,157.0,A,,P,,low,0.0,low,high,high,False
+75,Receive Result Appeal from Prefecture,142.0,M,N,P,,high,0.0,high,high,high,False
+76,Notify Result Appeal to Offender,142.0,M,N,P,,high,0.0,high,high,high,False
+77,Send for Credit Collection,180.0,A,C,P,,medium,0.0,low,low,high,False
+78,Send Fine,158.0,A,,,,low,0.1463414634146341,high,high,high,False
+79,start,142.0,A,,,,medium,5.377577319587629,low,high,high,True
+80,Create Fine,142.0,A,,,,medium,5.377577319587629,low,high,high,False
+81,Send Fine,142.0,A,,,,medium,5.374517374517374,medium,high,high,False
+82,Insert Fine Notification,142.0,A,P,P,,medium,5.37146529562982,medium,high,high,False
+83,Add penalty,142.0,A,P,P,,high,5.37146529562982,medium,high,high,False
+84,Send for Credit Collection,142.0,A,P,P,,high,5.382875605815832,medium,low,high,False
+85,archive_application,142.0,A,P,P,,high,5.37146529562982,medium,low,high,False
+86,Add penalty,7.0,A,,P,,low,0.0,high,medium,medium,False
+87,Send for Credit Collection,7.0,A,,P,,low,0.0,high,low,high,False
+88,Appeal to Judge,193.0,C,C,P,,high,0.0,low,high,high,False
+89,Payment,142.0,A,P,P,,high,5.534562211981567,medium,low,low,False
+90,Receive Result Appeal from Prefecture,142.0,A,N,P,,high,0.1927710843373494,high,medium,medium,False
+91,Notify Result Appeal to Offender,142.0,A,N,P,,high,0.1860465116279069,high,medium,medium,False
+92,Appeal to Judge,142.0,A,N,P,,high,0.375,medium,medium,high,False
+93,Appeal to Judge,142.0,A,P,P,,high,5.359375,high,high,high,False
+94,Insert Date Appeal to Prefecture,142.0,A,P,P,,high,5.258064516129032,high,high,high,False
+95,Send Appeal to Prefecture,142.0,A,P,P,,high,5.258064516129032,high,high,high,False
+96,Receive Result Appeal from Prefecture,142.0,A,P,P,,high,5.266666666666667,high,high,high,False
+97,Notify Result Appeal to Offender,142.0,A,P,P,,high,5.266666666666667,high,high,high,False
+98,Send Appeal to Prefecture,142.0,A,N,P,,high,0.2285714285714285,high,medium,high,False
+99,Insert Date Appeal to Prefecture,157.0,A,N,P,,low,0.0,high,medium,medium,False
+100,Send Appeal to Prefecture,157.0,A,N,P,,low,0.0,high,medium,low,False
+101,Receive Result Appeal from Prefecture,157.0,A,N,P,,low,0.0,high,medium,medium,False
+102,Notify Result Appeal to Offender,157.0,A,N,P,,medium,0.0,high,medium,medium,False
+103,Send Appeal to Prefecture,157.0,A,,,,low,0.0,medium,low,low,False
+104,Receive Result Appeal from Prefecture,158.0,A,P,P,,medium,0.0,low,medium,medium,False
+105,Notify Result Appeal to Offender,158.0,A,P,P,,medium,0.0,low,low,medium,False
+106,Insert Date Appeal to Prefecture,142.0,A,,,,medium,0.0,medium,medium,low,False
+107,Insert Date Appeal to Prefecture,142.0,A,N,P,,high,0.1739130434782608,medium,high,high,False
+108,Send Appeal to Prefecture,142.0,A,,,,medium,0.0,medium,high,low,False

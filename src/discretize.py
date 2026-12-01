@@ -133,7 +133,7 @@ elif args.dataset == "bpi12":
 
 elif args.dataset == "permit":
 
-    columns_to_remove = ["Resource", "Role", "Task_0", "RfpNumber_0"]
+    columns_to_remove = ["Resource", "Role", "Task_0"]
 
     missing_values = ["missing"]
 

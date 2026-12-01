@@ -1,440 +1,421 @@
 state,action_index,action,next_state,probability
 0,1,Create Fine,1,1.0
-1,2,Send Fine,2,1.0
-2,3,Insert Fine Notification,3,1.0
-3,4,Add penalty,4,1.0
+1,2,Send Fine,2,0.8758287426307142
+1,2,Send Fine,27,0.041441963854257274
+1,2,Send Fine,41,0.08272929351502852
+2,3,Insert Fine Notification,3,0.5450162143710531
+2,3,Insert Fine Notification,26,0.1250853387950162
+2,3,Insert Fine Notification,28,0.002304147465437788
+2,3,Insert Fine Notification,50,0.04757637822153951
+2,3,Insert Fine Notification,55,0.2800179211469534
+3,4,Add penalty,4,0.9675832492431887
+3,4,Add penalty,16,0.030987218298015474
+3,4,Add penalty,42,0.0007147662293979145
+3,4,Add penalty,51,0.0007147662293979145
 4,5,Send for Credit Collection,5,1.0
 5,6,archive_application,6,1.0
 4,7,Payment,7,1.0
 7,6,archive_application,6,1.0
-8,1,Create Fine,9,1.0
-9,2,Send Fine,10,1.0
-10,3,Insert Fine Notification,11,1.0
-11,4,Add penalty,12,0.9994011976047904
-11,4,Add penalty,75,0.0005988023952095808
-12,5,Send for Credit Collection,13,1.0
-13,6,archive_application,14,1.0
-9,7,Payment,15,1.0
-15,6,archive_application,14,1.0
-12,7,Payment,15,1.0
-15,7,Payment,15,1.0
-16,1,Create Fine,17,1.0
-17,2,Send Fine,18,1.0
-18,3,Insert Fine Notification,19,1.0
-19,4,Add penalty,20,1.0
-20,5,Send for Credit Collection,21,1.0
-21,6,archive_application,22,1.0
-17,7,Payment,23,1.0
-23,6,archive_application,22,1.0
-20,7,Payment,23,1.0
-24,1,Create Fine,25,1.0
-25,2,Send Fine,26,1.0
-26,3,Insert Fine Notification,27,1.0
-27,4,Add penalty,28,1.0
-28,5,Send for Credit Collection,29,1.0
-29,6,archive_application,30,1.0
-25,7,Payment,31,1.0
-31,6,archive_application,30,1.0
-28,7,Payment,31,1.0
-31,7,Payment,31,1.0
-27,8,Insert Date Appeal to Prefecture,32,1.0
-32,7,Payment,31,1.0
-31,4,Add penalty,28,1.0
-28,9,Send Appeal to Prefecture,33,1.0
-33,6,archive_application,30,1.0
-23,5,Send for Credit Collection,21,1.0
-28,8,Insert Date Appeal to Prefecture,32,1.0
-32,9,Send Appeal to Prefecture,33,1.0
-33,10,Receive Result Appeal from Prefecture,34,1.0
-34,11,Notify Result Appeal to Offender,35,1.0
-35,7,Payment,31,1.0
-1,7,Payment,7,1.0
-4,8,Insert Date Appeal to Prefecture,36,1.0
-36,9,Send Appeal to Prefecture,37,1.0
-37,10,Receive Result Appeal from Prefecture,38,1.0
-38,11,Notify Result Appeal to Offender,39,1.0
-39,7,Payment,7,1.0
-23,7,Payment,23,1.0
-18,7,Payment,23,1.0
-26,7,Payment,31,1.0
-19,8,Insert Date Appeal to Prefecture,40,1.0
-40,4,Add penalty,20,1.0
-20,9,Send Appeal to Prefecture,41,1.0
-41,10,Receive Result Appeal from Prefecture,42,1.0
-42,11,Notify Result Appeal to Offender,43,1.0
-43,7,Payment,23,1.0
-31,5,Send for Credit Collection,29,1.0
-27,7,Payment,31,1.0
+1,7,Payment,8,1.0
+8,6,archive_application,9,1.0
 7,7,Payment,7,1.0
+3,8,Insert Date Appeal to Prefecture,10,1.0
+10,7,Payment,7,1.0
+7,4,Add penalty,4,0.9801641586867305
+7,4,Add penalty,16,0.018467852257181942
+7,4,Add penalty,51,0.0013679890560875513
+4,9,Send Appeal to Prefecture,11,1.0
+11,6,archive_application,6,1.0
 7,5,Send for Credit Collection,5,1.0
-15,5,Send for Credit Collection,13,1.0
-31,2,Send Fine,26,1.0
-20,8,Insert Date Appeal to Prefecture,40,1.0
-40,9,Send Appeal to Prefecture,41,1.0
-7,2,Send Fine,2,1.0
-23,2,Send Fine,18,1.0
-18,6,archive_application,22,1.0
-10,7,Payment,15,1.0
-11,8,Insert Date Appeal to Prefecture,44,1.0
-44,4,Add penalty,12,1.0
-12,9,Send Appeal to Prefecture,45,1.0
-45,10,Receive Result Appeal from Prefecture,46,1.0
-46,11,Notify Result Appeal to Offender,47,1.0
-47,7,Payment,15,1.0
-32,4,Add penalty,28,1.0
-33,4,Add penalty,28,1.0
-28,10,Receive Result Appeal from Prefecture,34,1.0
-35,5,Send for Credit Collection,29,1.0
-36,10,Receive Result Appeal from Prefecture,38,1.0
-26,8,Insert Date Appeal to Prefecture,32,1.0
-32,3,Insert Fine Notification,27,1.0
-41,4,Add penalty,20,1.0
-20,10,Receive Result Appeal from Prefecture,42,1.0
-43,5,Send for Credit Collection,21,1.0
-27,12,Appeal to Judge,48,1.0
-48,4,Add penalty,49,1.0
-49,7,Payment,50,1.0
-50,6,archive_application,51,1.0
-3,8,Insert Date Appeal to Prefecture,36,1.0
-37,4,Add penalty,4,1.0
-4,10,Receive Result Appeal from Prefecture,38,1.0
-39,5,Send for Credit Collection,5,1.0
-36,4,Add penalty,4,1.0
-4,9,Send Appeal to Prefecture,37,1.0
-3,12,Appeal to Judge,48,1.0
-49,5,Send for Credit Collection,52,1.0
-52,6,archive_application,51,1.0
+4,8,Insert Date Appeal to Prefecture,10,1.0
+10,9,Send Appeal to Prefecture,11,1.0
+11,10,Receive Result Appeal from Prefecture,12,1.0
+12,11,Notify Result Appeal to Offender,13,1.0
+13,7,Payment,7,1.0
+2,7,Payment,14,1.0
+14,6,archive_application,15,1.0
+10,4,Add penalty,4,0.9722222222222222
+10,4,Add penalty,16,0.020833333333333332
+10,4,Add penalty,42,0.006944444444444444
 3,7,Payment,7,1.0
-7,4,Add penalty,4,1.0
-44,9,Send Appeal to Prefecture,45,1.0
-47,4,Add penalty,12,1.0
-47,5,Send for Credit Collection,13,1.0
-45,4,Add penalty,12,1.0
-12,10,Receive Result Appeal from Prefecture,46,1.0
-2,6,archive_application,6,1.0
-35,4,Add penalty,28,1.0
-40,7,Payment,23,1.0
-23,4,Add penalty,20,1.0
-41,6,archive_application,22,1.0
-11,7,Payment,15,1.0
-15,4,Add penalty,12,1.0
-34,4,Add penalty,28,1.0
-28,11,Notify Result Appeal to Offender,35,1.0
-2,7,Payment,7,1.0
-12,8,Insert Date Appeal to Prefecture,44,1.0
-44,10,Receive Result Appeal from Prefecture,46,1.0
-31,10,Receive Result Appeal from Prefecture,34,1.0
-34,7,Payment,31,1.0
-19,12,Appeal to Judge,48,1.0
-32,10,Receive Result Appeal from Prefecture,34,1.0
-29,9,Send Appeal to Prefecture,33,1.0
-35,10,Receive Result Appeal from Prefecture,34,1.0
-34,5,Send for Credit Collection,29,1.0
-23,3,Insert Fine Notification,19,1.0
-13,9,Send Appeal to Prefecture,45,1.0
-45,6,archive_application,14,1.0
-15,2,Send Fine,10,1.0
-46,4,Add penalty,12,1.0
-12,11,Notify Result Appeal to Offender,47,1.0
-10,6,archive_application,14,1.0
-43,12,Appeal to Judge,48,1.0
-48,7,Payment,50,1.0
-19,7,Payment,23,1.0
-26,6,archive_application,30,1.0
-11,12,Appeal to Judge,48,1.0
-47,12,Appeal to Judge,48,1.0
-48,5,Send for Credit Collection,52,1.0
-2,8,Insert Date Appeal to Prefecture,36,1.0
-36,3,Insert Fine Notification,3,1.0
-36,7,Payment,7,1.0
-37,6,archive_application,6,1.0
-20,12,Appeal to Judge,48,1.0
-11,10,Receive Result Appeal from Prefecture,46,1.0
-28,12,Appeal to Judge,48,1.0
-39,9,Send Appeal to Prefecture,37,1.0
-37,5,Send for Credit Collection,5,1.0
-4,12,Appeal to Judge,48,1.0
-49,8,Insert Date Appeal to Prefecture,53,1.0
-53,9,Send Appeal to Prefecture,54,1.0
-54,7,Payment,50,1.0
-55,1,Create Fine,56,1.0
-56,7,Payment,57,1.0
+8,2,Send Fine,2,0.8934426229508197
+8,2,Send Fine,27,0.060109289617486336
+8,2,Send Fine,41,0.04644808743169399
+16,5,Send for Credit Collection,17,1.0
+17,6,archive_application,18,1.0
+2,6,archive_application,15,1.0
+11,4,Add penalty,4,0.9367088607594937
+11,4,Add penalty,16,0.05063291139240506
+11,4,Add penalty,42,0.012658227848101266
+4,10,Receive Result Appeal from Prefecture,12,1.0
+13,5,Send for Credit Collection,5,1.0
+10,10,Receive Result Appeal from Prefecture,12,1.0
+2,8,Insert Date Appeal to Prefecture,19,1.0
+19,3,Insert Fine Notification,3,0.5555555555555556
+19,3,Insert Fine Notification,26,0.1111111111111111
+19,3,Insert Fine Notification,55,0.3333333333333333
+3,12,Appeal to Judge,20,1.0
+20,4,Add penalty,16,0.8432432432432433
+20,4,Add penalty,42,0.15675675675675677
+16,7,Payment,21,1.0
+21,6,archive_application,18,1.0
+22,1,Create Fine,23,1.0
+23,7,Payment,24,1.0
+24,6,archive_application,25,1.0
+13,4,Add penalty,4,1.0
+23,2,Send Fine,2,0.23160140179795824
+23,2,Send Fine,49,0.6935852506475697
+23,2,Send Fine,78,0.07473716288282797
+23,2,Send Fine,81,7.618467164406521e-05
+8,7,Payment,8,1.0
+26,4,Add penalty,16,0.7171431359156991
+26,4,Add penalty,42,0.2828568640843009
+12,4,Add penalty,4,0.875
+12,4,Add penalty,51,0.125
+4,11,Notify Result Appeal to Offender,13,1.0
+14,7,Payment,14,1.0
+7,10,Receive Result Appeal from Prefecture,12,1.0
+12,7,Payment,7,1.0
+5,9,Send Appeal to Prefecture,11,1.0
+13,10,Receive Result Appeal from Prefecture,12,1.0
+12,5,Send for Credit Collection,5,1.0
+14,3,Insert Fine Notification,3,0.29411764705882354
+14,3,Insert Fine Notification,26,0.11764705882352941
+14,3,Insert Fine Notification,50,0.17647058823529413
+14,3,Insert Fine Notification,55,0.4117647058823529
+13,12,Appeal to Judge,20,1.0
+20,7,Payment,21,1.0
+27,3,Insert Fine Notification,3,0.0019550342130987292
+27,3,Insert Fine Notification,26,0.6803519061583577
+27,3,Insert Fine Notification,29,0.16373411534701857
+27,3,Insert Fine Notification,37,0.001466275659824047
+27,3,Insert Fine Notification,55,0.15249266862170088
+20,5,Send for Credit Collection,17,1.0
+4,12,Appeal to Judge,20,1.0
+28,4,Add penalty,4,0.16831683168316833
+28,4,Add penalty,16,0.40594059405940597
+28,4,Add penalty,51,0.0297029702970297
+28,4,Add penalty,86,0.39603960396039606
+3,10,Receive Result Appeal from Prefecture,12,1.0
+29,4,Add penalty,4,0.0031847133757961785
+29,4,Add penalty,16,0.2484076433121019
+29,4,Add penalty,30,0.6178343949044586
+29,4,Add penalty,42,0.1305732484076433
+30,5,Send for Credit Collection,31,1.0
+31,6,archive_application,9,1.0
+13,9,Send Appeal to Prefecture,11,1.0
+11,5,Send for Credit Collection,5,1.0
+16,8,Insert Date Appeal to Prefecture,32,1.0
+32,9,Send Appeal to Prefecture,33,1.0
+33,7,Payment,21,1.0
+21,5,Send for Credit Collection,17,1.0
+34,1,Create Fine,35,1.0
+35,2,Send Fine,36,1.0
+36,3,Insert Fine Notification,37,1.0
+37,4,Add penalty,38,0.9402390438247012
+37,4,Add penalty,42,0.05976095617529881
+38,5,Send for Credit Collection,39,1.0
+39,6,archive_application,40,1.0
+41,3,Insert Fine Notification,26,1.0
+42,5,Send for Credit Collection,43,1.0
+43,6,archive_application,44,1.0
+21,7,Payment,21,1.0
+30,7,Payment,8,1.0
+45,1,Create Fine,46,1.0
+46,2,Send Fine,36,0.005434782608695652
+46,2,Send Fine,47,0.9945652173913043
+47,3,Insert Fine Notification,37,0.01639344262295082
+47,3,Insert Fine Notification,48,0.9836065573770492
+48,4,Add penalty,38,1.0
+49,3,Insert Fine Notification,3,0.00012310722639418935
+49,3,Insert Fine Notification,50,0.9827649883048135
+49,3,Insert Fine Notification,55,0.0027083589806721656
+49,3,Insert Fine Notification,72,0.014280438261725963
+49,3,Insert Fine Notification,82,0.00012310722639418935
+50,4,Add penalty,42,0.023462392584725305
+50,4,Add penalty,51,0.9765376074152747
+51,5,Send for Credit Collection,52,1.0
+52,6,archive_application,53,1.0
+42,7,Payment,54,1.0
+54,6,archive_application,44,1.0
+26,7,Payment,21,1.0
+21,4,Add penalty,16,0.7226775956284153
+21,4,Add penalty,42,0.2773224043715847
+55,4,Add penalty,4,7.996161842315688e-05
+55,4,Add penalty,16,0.026627218934911243
+55,4,Add penalty,42,0.0017591556053094515
+55,4,Add penalty,51,0.00359827282904206
+55,4,Add penalty,56,0.9679353910123141
+56,5,Send for Credit Collection,57,1.0
 57,6,archive_application,58,1.0
-59,1,Create Fine,60,1.0
-60,2,Send Fine,61,1.0
-61,3,Insert Fine Notification,62,1.0
-62,4,Add penalty,63,1.0
-63,7,Payment,64,1.0
-64,5,Send for Credit Collection,65,1.0
-65,6,archive_application,66,1.0
-63,5,Send for Credit Collection,65,1.0
-67,1,Create Fine,68,1.0
-68,2,Send Fine,69,1.0
-69,3,Insert Fine Notification,70,1.0
-70,4,Add penalty,49,1.0
-64,7,Payment,64,1.0
-64,6,archive_application,66,1.0
-50,7,Payment,50,1.0
-60,7,Payment,64,1.0
-61,7,Payment,64,1.0
-71,1,Create Fine,72,1.0
-72,2,Send Fine,73,1.0
-73,3,Insert Fine Notification,74,1.0
-74,4,Add penalty,75,1.0
-75,7,Payment,76,1.0
-76,6,archive_application,77,1.0
-64,2,Send Fine,61,1.0
-78,1,Create Fine,79,1.0
-79,2,Send Fine,80,1.0
-80,3,Insert Fine Notification,81,1.0
-81,4,Add penalty,82,1.0
-82,5,Send for Credit Collection,83,1.0
-83,6,archive_application,84,1.0
-56,2,Send Fine,85,1.0
-85,3,Insert Fine Notification,86,1.0
-86,4,Add penalty,87,1.0
-87,5,Send for Credit Collection,88,1.0
-88,6,archive_application,58,1.0
-68,7,Payment,50,1.0
-70,7,Payment,50,1.0
-50,4,Add penalty,49,1.0
-62,7,Payment,64,1.0
-64,4,Add penalty,63,1.0
-75,5,Send for Credit Collection,89,1.0
-89,6,archive_application,77,1.0
-63,10,Receive Result Appeal from Prefecture,90,1.0
+38,8,Insert Date Appeal to Prefecture,59,1.0
+59,9,Send Appeal to Prefecture,60,1.0
+60,7,Payment,61,1.0
+61,7,Payment,61,1.0
+61,6,archive_application,40,1.0
+16,10,Receive Result Appeal from Prefecture,62,1.0
+62,11,Notify Result Appeal to Offender,63,1.0
+63,7,Payment,21,1.0
+1,8,Insert Date Appeal to Prefecture,64,1.0
+64,9,Send Appeal to Prefecture,65,1.0
+65,2,Send Fine,2,0.3333333333333333
+65,2,Send Fine,41,0.6666666666666666
+51,7,Payment,66,1.0
+66,6,archive_application,53,1.0
+56,7,Payment,67,1.0
+67,7,Payment,67,1.0
+67,6,archive_application,58,1.0
+66,7,Payment,66,1.0
+24,2,Send Fine,2,0.0783132530120482
+24,2,Send Fine,49,0.9036144578313253
+24,2,Send Fine,78,0.018072289156626505
+49,7,Payment,24,1.0
+50,7,Payment,66,1.0
+66,4,Add penalty,42,0.0247074122236671
+66,4,Add penalty,51,0.9752925877763329
+51,8,Insert Date Appeal to Prefecture,68,1.0
+68,9,Send Appeal to Prefecture,69,1.0
+69,10,Receive Result Appeal from Prefecture,70,1.0
+70,11,Notify Result Appeal to Offender,71,1.0
+71,5,Send for Credit Collection,52,1.0
+72,4,Add penalty,42,0.03571428571428571
+72,4,Add penalty,51,0.20535714285714285
+72,4,Add penalty,73,0.7589285714285714
+73,7,Payment,24,1.0
+54,7,Payment,54,1.0
+26,8,Insert Date Appeal to Prefecture,32,1.0
+33,4,Add penalty,16,0.25773195876288657
+33,4,Add penalty,42,0.7422680412371134
+63,5,Send for Credit Collection,17,1.0
+66,5,Send for Credit Collection,52,1.0
+49,6,archive_application,25,1.0
+72,12,Appeal to Judge,20,0.75
+72,12,Appeal to Judge,74,0.25
+74,4,Add penalty,30,1.0
+27,7,Payment,8,1.0
+54,5,Send for Credit Collection,43,1.0
+38,7,Payment,61,1.0
+27,6,archive_application,9,1.0
+48,8,Insert Date Appeal to Prefecture,59,1.0
+59,4,Add penalty,38,1.0
+60,4,Add penalty,38,1.0
+38,10,Receive Result Appeal from Prefecture,75,1.0
+75,11,Notify Result Appeal to Offender,76,1.0
+76,5,Send for Credit Collection,39,1.0
+73,5,Send for Credit Collection,77,1.0
+77,6,archive_application,25,1.0
+78,3,Insert Fine Notification,50,1.0
+26,12,Appeal to Judge,20,1.0
+50,8,Insert Date Appeal to Prefecture,68,1.0
+70,4,Add penalty,51,1.0
+51,11,Notify Result Appeal to Offender,71,1.0
+32,4,Add penalty,16,0.6136363636363636
+32,4,Add penalty,42,0.38636363636363635
+16,9,Send Appeal to Prefecture,33,1.0
+33,10,Receive Result Appeal from Prefecture,62,1.0
+46,7,Payment,61,1.0
+78,7,Payment,66,1.0
+24,7,Payment,24,1.0
+35,7,Payment,54,1.0
+41,7,Payment,21,1.0
+66,8,Insert Date Appeal to Prefecture,68,1.0
+69,6,archive_application,53,1.0
+30,12,Appeal to Judge,20,0.75
+30,12,Appeal to Judge,74,0.25
+79,1,Create Fine,80,1.0
+80,2,Send Fine,81,1.0
+81,3,Insert Fine Notification,82,1.0
+82,4,Add penalty,83,1.0
+83,5,Send for Credit Collection,84,1.0
+84,6,archive_application,85,1.0
+67,5,Send for Credit Collection,57,1.0
+55,7,Payment,67,1.0
+67,4,Add penalty,16,0.03455964325529543
+67,4,Add penalty,51,0.0011148272017837235
+67,4,Add penalty,56,0.9643255295429208
+86,5,Send for Credit Collection,87,1.0
+87,6,archive_application,15,1.0
+29,12,Appeal to Judge,20,0.9411764705882353
+29,12,Appeal to Judge,74,0.058823529411764705
+29,8,Insert Date Appeal to Prefecture,64,1.0
+64,4,Add penalty,16,0.5
+64,4,Add penalty,30,0.5
+8,9,Send Appeal to Prefecture,65,1.0
+65,6,archive_application,9,1.0
+48,12,Appeal to Judge,88,1.0
+88,4,Add penalty,38,1.0
+50,12,Appeal to Judge,20,1.0
+55,12,Appeal to Judge,20,1.0
+83,7,Payment,89,1.0
+89,6,archive_application,85,1.0
+42,10,Receive Result Appeal from Prefecture,90,1.0
 90,11,Notify Result Appeal to Offender,91,1.0
-91,7,Payment,64,1.0
-60,8,Insert Date Appeal to Prefecture,92,1.0
-92,9,Send Appeal to Prefecture,93,1.0
-93,2,Send Fine,61,1.0
-74,7,Payment,76,1.0
-76,4,Add penalty,75,1.0
-94,1,Create Fine,95,1.0
-95,2,Send Fine,96,1.0
-96,3,Insert Fine Notification,97,1.0
-97,4,Add penalty,98,1.0
-98,5,Send for Credit Collection,99,1.0
-99,6,archive_application,100,1.0
-82,7,Payment,101,1.0
-101,6,archive_application,84,1.0
-101,7,Payment,101,1.0
-79,7,Payment,101,1.0
-101,2,Send Fine,80,1.0
-80,7,Payment,101,1.0
-81,7,Payment,101,1.0
-101,4,Add penalty,82,1.0
-76,5,Send for Credit Collection,89,1.0
-98,8,Insert Date Appeal to Prefecture,102,1.0
-102,9,Send Appeal to Prefecture,103,1.0
-103,10,Receive Result Appeal from Prefecture,104,1.0
+91,12,Appeal to Judge,92,1.0
+92,7,Payment,54,1.0
+82,12,Appeal to Judge,93,1.0
+93,4,Add penalty,83,1.0
+59,7,Payment,61,1.0
+82,8,Insert Date Appeal to Prefecture,94,1.0
+94,9,Send Appeal to Prefecture,95,1.0
+95,4,Add penalty,83,1.0
+83,10,Receive Result Appeal from Prefecture,96,1.0
+96,11,Notify Result Appeal to Offender,97,1.0
+97,5,Send for Credit Collection,84,1.0
+89,7,Payment,89,1.0
+61,5,Send for Credit Collection,39,1.0
+48,7,Payment,61,1.0
+61,4,Add penalty,38,1.0
+42,9,Send Appeal to Prefecture,98,1.0
+98,10,Receive Result Appeal from Prefecture,90,1.0
+91,7,Payment,54,1.0
+89,5,Send for Credit Collection,84,1.0
+37,7,Payment,54,1.0
+54,4,Add penalty,38,1.0
+60,10,Receive Result Appeal from Prefecture,75,1.0
+29,7,Payment,8,1.0
+8,4,Add penalty,30,1.0
+55,8,Insert Date Appeal to Prefecture,99,1.0
+99,9,Send Appeal to Prefecture,100,1.0
+100,10,Receive Result Appeal from Prefecture,101,1.0
+101,11,Notify Result Appeal to Offender,102,1.0
+102,4,Add penalty,56,1.0
+56,8,Insert Date Appeal to Prefecture,99,1.0
+102,7,Payment,67,1.0
+100,4,Add penalty,4,0.022222222222222223
+100,4,Add penalty,16,0.06666666666666667
+100,4,Add penalty,51,0.022222222222222223
+100,4,Add penalty,56,0.8888888888888888
+56,10,Receive Result Appeal from Prefecture,101,1.0
+102,5,Send for Credit Collection,57,1.0
+99,4,Add penalty,16,0.05555555555555555
+99,4,Add penalty,56,0.9444444444444444
+56,9,Send Appeal to Prefecture,100,1.0
+101,4,Add penalty,56,1.0
+56,11,Notify Result Appeal to Offender,102,1.0
+100,7,Payment,67,1.0
+99,10,Receive Result Appeal from Prefecture,101,1.0
+101,9,Send Appeal to Prefecture,100,1.0
+12,9,Send Appeal to Prefecture,11,1.0
+11,11,Notify Result Appeal to Offender,13,1.0
+20,8,Insert Date Appeal to Prefecture,32,1.0
+16,11,Notify Result Appeal to Offender,63,1.0
+19,9,Send Appeal to Prefecture,103,1.0
+103,7,Payment,14,1.0
+102,12,Appeal to Judge,20,1.0
+55,9,Send Appeal to Prefecture,100,1.0
+86,7,Payment,14,1.0
+3,9,Send Appeal to Prefecture,11,1.0
+101,7,Payment,67,1.0
+64,2,Send Fine,2,1.0
+74,5,Send for Credit Collection,31,1.0
+12,12,Appeal to Judge,20,1.0
+20,11,Notify Result Appeal to Offender,63,1.0
+14,5,Send for Credit Collection,87,1.0
+28,7,Payment,14,1.0
+14,4,Add penalty,4,0.14285714285714285
+14,4,Add penalty,16,0.7142857142857143
+14,4,Add penalty,86,0.14285714285714285
+7,9,Send Appeal to Prefecture,11,1.0
+65,4,Add penalty,30,1.0
+30,10,Receive Result Appeal from Prefecture,104,1.0
 104,11,Notify Result Appeal to Offender,105,1.0
-105,5,Send for Credit Collection,99,1.0
-98,7,Payment,106,1.0
-106,6,archive_application,100,1.0
-70,8,Insert Date Appeal to Prefecture,53,1.0
-54,4,Add penalty,49,1.0
-49,10,Receive Result Appeal from Prefecture,107,1.0
-107,11,Notify Result Appeal to Offender,108,1.0
-108,5,Send for Credit Collection,52,1.0
-101,5,Send for Credit Collection,83,1.0
-106,7,Payment,106,1.0
-80,6,archive_application,84,1.0
-61,6,archive_application,66,1.0
-96,7,Payment,106,1.0
-81,12,Appeal to Judge,48,1.0
-73,7,Payment,76,1.0
-72,7,Payment,76,1.0
-62,8,Insert Date Appeal to Prefecture,92,1.0
-92,4,Add penalty,63,1.0
-93,4,Add penalty,63,1.0
-91,5,Send for Credit Collection,65,1.0
-76,2,Send Fine,73,1.0
-73,6,archive_application,77,1.0
-106,5,Send for Credit Collection,99,1.0
-95,7,Payment,106,1.0
-106,2,Send Fine,96,1.0
-96,6,archive_application,100,1.0
-97,7,Payment,106,1.0
-106,4,Add penalty,98,1.0
-87,7,Payment,57,1.0
-106,3,Insert Fine Notification,97,1.0
-57,2,Send Fine,85,1.0
-85,6,archive_application,58,1.0
-70,12,Appeal to Judge,48,1.0
-57,7,Payment,57,1.0
-86,8,Insert Date Appeal to Prefecture,109,1.0
-109,9,Send Appeal to Prefecture,110,1.0
-110,10,Receive Result Appeal from Prefecture,111,1.0
-111,4,Add penalty,87,1.0
-87,11,Notify Result Appeal to Offender,112,1.0
-112,5,Send for Credit Collection,88,1.0
-63,9,Send Appeal to Prefecture,93,1.0
-93,10,Receive Result Appeal from Prefecture,90,1.0
-62,12,Appeal to Judge,48,1.0
-106,8,Insert Date Appeal to Prefecture,102,1.0
-103,6,archive_application,100,1.0
-57,5,Send for Credit Collection,88,1.0
-76,7,Payment,76,1.0
-63,12,Appeal to Judge,48,1.0
-85,7,Payment,57,1.0
-74,12,Appeal to Judge,48,1.0
-74,8,Insert Date Appeal to Prefecture,113,1.0
-113,4,Add penalty,75,1.0
-76,9,Send Appeal to Prefecture,114,1.0
-114,6,archive_application,77,1.0
-113,9,Send Appeal to Prefecture,114,1.0
-114,4,Add penalty,75,1.0
-75,10,Receive Result Appeal from Prefecture,115,1.0
-115,11,Notify Result Appeal to Offender,116,1.0
-116,12,Appeal to Judge,48,1.0
-75,8,Insert Date Appeal to Prefecture,113,1.0
-114,10,Receive Result Appeal from Prefecture,115,1.0
-116,5,Send for Credit Collection,89,1.0
-113,7,Payment,76,1.0
-21,9,Send Appeal to Prefecture,41,1.0
-40,10,Receive Result Appeal from Prefecture,42,1.0
-15,3,Insert Fine Notification,11,1.0
-42,4,Add penalty,20,1.0
-20,11,Notify Result Appeal to Offender,43,1.0
-41,7,Payment,23,1.0
-46,9,Send Appeal to Prefecture,45,1.0
-42,9,Send Appeal to Prefecture,41,1.0
-41,11,Notify Result Appeal to Offender,43,1.0
-48,8,Insert Date Appeal to Prefecture,53,1.0
-53,4,Add penalty,49,1.0
-10,8,Insert Date Appeal to Prefecture,44,1.0
-45,7,Payment,15,1.0
-18,8,Insert Date Appeal to Prefecture,40,1.0
-40,3,Insert Fine Notification,19,1.0
-19,9,Send Appeal to Prefecture,41,1.0
-46,7,Payment,15,1.0
-44,3,Insert Fine Notification,11,1.0
-11,9,Send Appeal to Prefecture,45,1.0
-9,8,Insert Date Appeal to Prefecture,44,1.0
-44,2,Send Fine,10,1.0
-46,12,Appeal to Judge,48,1.0
-48,11,Notify Result Appeal to Offender,108,1.0
-23,9,Send Appeal to Prefecture,41,1.0
-42,7,Payment,23,1.0
-31,9,Send Appeal to Prefecture,33,1.0
-31,3,Insert Fine Notification,27,1.0
-50,5,Send for Credit Collection,52,1.0
-12,12,Appeal to Judge,48,1.0
-35,12,Appeal to Judge,48,1.0
-31,11,Notify Result Appeal to Offender,35,1.0
-39,12,Appeal to Judge,48,1.0
-38,12,Appeal to Judge,48,1.0
-7,3,Insert Fine Notification,3,1.0
-52,9,Send Appeal to Prefecture,54,1.0
-54,6,archive_application,51,1.0
-38,7,Payment,7,1.0
-69,7,Payment,50,1.0
-86,7,Payment,57,1.0
-57,4,Add penalty,87,1.0
-86,12,Appeal to Judge,48,1.0
-75,9,Send Appeal to Prefecture,114,1.0
-116,7,Payment,76,1.0
-82,8,Insert Date Appeal to Prefecture,117,1.0
-117,7,Payment,101,1.0
-109,4,Add penalty,87,1.0
-87,9,Send Appeal to Prefecture,110,1.0
-111,11,Notify Result Appeal to Offender,112,1.0
-112,7,Payment,57,1.0
-108,7,Payment,50,1.0
-54,10,Receive Result Appeal from Prefecture,107,1.0
-93,7,Payment,64,1.0
-91,12,Appeal to Judge,48,1.0
-115,7,Payment,76,1.0
-63,8,Insert Date Appeal to Prefecture,92,1.0
-49,9,Send Appeal to Prefecture,54,1.0
-108,12,Appeal to Judge,48,1.0
-69,8,Insert Date Appeal to Prefecture,53,1.0
-53,3,Insert Fine Notification,70,1.0
-70,9,Send Appeal to Prefecture,54,1.0
-75,12,Appeal to Judge,48,1.0
-87,10,Receive Result Appeal from Prefecture,111,1.0
-27,9,Send Appeal to Prefecture,33,1.0
-97,8,Insert Date Appeal to Prefecture,102,1.0
-102,4,Add penalty,98,1.0
-98,9,Send Appeal to Prefecture,103,1.0
-105,7,Payment,106,1.0
-114,7,Payment,76,1.0
-49,12,Appeal to Judge,48,1.0
-98,10,Receive Result Appeal from Prefecture,104,1.0
-99,9,Send Appeal to Prefecture,103,1.0
-88,9,Send Appeal to Prefecture,110,1.0
-110,6,archive_application,58,1.0
-113,10,Receive Result Appeal from Prefecture,115,1.0
-89,9,Send Appeal to Prefecture,114,1.0
-115,4,Add penalty,75,1.0
-75,11,Notify Result Appeal to Offender,116,1.0
-64,3,Insert Fine Notification,62,1.0
-92,10,Receive Result Appeal from Prefecture,90,1.0
-50,2,Send Fine,69,1.0
-69,6,archive_application,51,1.0
-87,12,Appeal to Judge,48,1.0
-87,8,Insert Date Appeal to Prefecture,109,1.0
-110,4,Add penalty,87,1.0
-101,3,Insert Fine Notification,81,1.0
-110,7,Payment,57,1.0
-103,4,Add penalty,98,1.0
-91,4,Add penalty,63,1.0
-81,8,Insert Date Appeal to Prefecture,117,1.0
-117,9,Send Appeal to Prefecture,118,1.0
-118,4,Add penalty,82,1.0
-82,10,Receive Result Appeal from Prefecture,119,1.0
-119,11,Notify Result Appeal to Offender,120,1.0
-120,7,Payment,101,1.0
-120,5,Send for Credit Collection,83,1.0
-64,8,Insert Date Appeal to Prefecture,92,1.0
-93,6,archive_application,66,1.0
-76,3,Insert Fine Notification,74,1.0
-50,3,Insert Fine Notification,70,1.0
-90,4,Add penalty,63,1.0
-68,8,Insert Date Appeal to Prefecture,53,1.0
-54,2,Send Fine,69,1.0
-104,4,Add penalty,98,1.0
-98,11,Notify Result Appeal to Offender,105,1.0
-118,10,Receive Result Appeal from Prefecture,119,1.0
-119,4,Add penalty,82,1.0
-82,11,Notify Result Appeal to Offender,120,1.0
-103,7,Payment,106,1.0
-117,4,Add penalty,82,1.0
-82,9,Send Appeal to Prefecture,118,1.0
-119,7,Payment,101,1.0
-102,10,Receive Result Appeal from Prefecture,104,1.0
-104,9,Send Appeal to Prefecture,103,1.0
-105,12,Appeal to Judge,48,1.0
-120,12,Appeal to Judge,48,1.0
-96,8,Insert Date Appeal to Prefecture,102,1.0
-102,3,Insert Fine Notification,97,1.0
-97,12,Appeal to Judge,48,1.0
-48,9,Send Appeal to Prefecture,54,1.0
-104,7,Payment,106,1.0
-90,7,Payment,64,1.0
-115,12,Appeal to Judge,48,1.0
-50,12,Appeal to Judge,48,1.0
-111,7,Payment,57,1.0
-48,6,archive_application,51,1.0
-85,8,Insert Date Appeal to Prefecture,109,1.0
-110,3,Insert Fine Notification,86,1.0
-63,11,Notify Result Appeal to Offender,91,1.0
-61,8,Insert Date Appeal to Prefecture,92,1.0
-92,3,Insert Fine Notification,62,1.0
-62,9,Send Appeal to Prefecture,93,1.0
-113,12,Appeal to Judge,48,1.0
-91,9,Send Appeal to Prefecture,93,1.0
-93,5,Send for Credit Collection,65,1.0
-91,6,archive_application,66,1.0
-92,7,Payment,64,1.0
-115,9,Send Appeal to Prefecture,114,1.0
-90,9,Send Appeal to Prefecture,93,1.0
-62,10,Receive Result Appeal from Prefecture,90,1.0
-90,8,Insert Date Appeal to Prefecture,92,1.0
-93,11,Notify Result Appeal to Offender,91,1.0
-93,12,Appeal to Judge,48,1.0
-92,12,Appeal to Judge,48,1.0
-64,10,Receive Result Appeal from Prefecture,90,1.0
-61,9,Send Appeal to Prefecture,93,1.0
-93,3,Insert Fine Notification,62,1.0
+105,12,Appeal to Judge,20,1.0
+7,11,Notify Result Appeal to Offender,13,1.0
+11,7,Payment,7,1.0
+17,9,Send Appeal to Prefecture,33,1.0
+33,6,archive_application,18,1.0
+68,7,Payment,66,1.0
+63,12,Appeal to Judge,20,1.0
+68,4,Add penalty,42,0.043478260869565216
+68,4,Add penalty,51,0.9565217391304348
+51,9,Send Appeal to Prefecture,69,1.0
+71,7,Payment,66,1.0
+82,7,Payment,89,1.0
+89,4,Add penalty,83,1.0
+83,12,Appeal to Judge,93,1.0
+93,7,Payment,89,1.0
+94,4,Add penalty,83,1.0
+83,9,Send Appeal to Prefecture,95,1.0
+95,10,Receive Result Appeal from Prefecture,96,1.0
+16,12,Appeal to Judge,20,1.0
+26,9,Send Appeal to Prefecture,33,1.0
+51,10,Receive Result Appeal from Prefecture,70,1.0
+32,10,Receive Result Appeal from Prefecture,62,1.0
+32,7,Payment,21,1.0
+52,9,Send Appeal to Prefecture,69,1.0
+91,5,Send for Credit Collection,43,1.0
+83,8,Insert Date Appeal to Prefecture,94,1.0
+51,12,Appeal to Judge,20,1.0
+69,4,Add penalty,42,0.15151515151515152
+69,4,Add penalty,51,0.8484848484848485
+69,7,Payment,66,1.0
+41,6,archive_application,18,1.0
+8,3,Insert Fine Notification,26,1.0
+63,4,Add penalty,16,1.0
+24,3,Insert Fine Notification,50,1.0
+14,8,Insert Date Appeal to Prefecture,19,1.0
+103,6,archive_application,15,1.0
+21,3,Insert Fine Notification,26,1.0
+62,4,Add penalty,16,0.2
+62,4,Add penalty,42,0.8
+41,8,Insert Date Appeal to Prefecture,32,1.0
+32,3,Insert Fine Notification,26,1.0
+70,7,Payment,66,1.0
+68,10,Receive Result Appeal from Prefecture,70,1.0
+70,9,Send Appeal to Prefecture,69,1.0
+71,12,Appeal to Judge,20,1.0
+49,8,Insert Date Appeal to Prefecture,106,1.0
+106,3,Insert Fine Notification,50,1.0
+20,9,Send Appeal to Prefecture,33,1.0
+66,3,Insert Fine Notification,50,1.0
+62,7,Payment,21,1.0
+37,12,Appeal to Judge,92,1.0
+92,4,Add penalty,38,1.0
+101,12,Appeal to Judge,20,1.0
+21,12,Appeal to Judge,20,1.0
+37,8,Insert Date Appeal to Prefecture,107,1.0
+107,4,Add penalty,38,1.0
+38,9,Send Appeal to Prefecture,60,1.0
+20,6,archive_application,18,1.0
+106,9,Send Appeal to Prefecture,108,1.0
+108,3,Insert Fine Notification,50,1.0
+107,9,Send Appeal to Prefecture,98,1.0
+98,4,Add penalty,38,1.0
+76,7,Payment,61,1.0
+42,8,Insert Date Appeal to Prefecture,107,1.0
+92,5,Send for Credit Collection,43,1.0
+90,12,Appeal to Judge,92,1.0
+92,11,Notify Result Appeal to Offender,91,1.0
+42,12,Appeal to Judge,92,1.0
+76,12,Appeal to Judge,88,1.0
+88,5,Send for Credit Collection,39,1.0
+42,11,Notify Result Appeal to Offender,91,1.0
+32,12,Appeal to Judge,20,1.0
+43,9,Send Appeal to Prefecture,98,1.0
+98,6,archive_application,44,1.0
+96,4,Add penalty,83,1.0
+83,11,Notify Result Appeal to Offender,97,1.0
+97,12,Appeal to Judge,93,1.0
+97,7,Payment,89,1.0
+93,5,Send for Credit Collection,84,1.0
+95,7,Payment,89,1.0
+94,10,Receive Result Appeal from Prefecture,96,1.0
+97,9,Send Appeal to Prefecture,95,1.0
+95,5,Send for Credit Collection,84,1.0
+91,6,archive_application,44,1.0
+36,7,Payment,54,1.0
+98,7,Payment,54,1.0
+107,7,Payment,54,1.0
+90,9,Send Appeal to Prefecture,98,1.0
+62,9,Send Appeal to Prefecture,33,1.0
+26,10,Receive Result Appeal from Prefecture,62,1.0
+62,8,Insert Date Appeal to Prefecture,32,1.0
+107,10,Receive Result Appeal from Prefecture,90,1.0
+98,11,Notify Result Appeal to Offender,91,1.0
+33,12,Appeal to Judge,20,1.0
+54,10,Receive Result Appeal from Prefecture,90,1.0
+41,9,Send Appeal to Prefecture,33,1.0
+33,3,Insert Fine Notification,26,1.0
+90,7,Payment,54,1.0
+36,8,Insert Date Appeal to Prefecture,107,1.0
+98,3,Insert Fine Notification,37,1.0

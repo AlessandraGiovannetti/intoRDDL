@@ -1,168 +1,153 @@
-state,last_action_name,DiagnosticArtAstrup,DiagnosticBlood,DiagnosticECG,DiagnosticIC,DiagnosticLacticAcid,DiagnosticLiquor,DiagnosticOther,DiagnosticSputum,DiagnosticUrinaryCulture,DiagnosticUrinarySediment,DiagnosticXthorax,DisfuncOrg,Hypotensie,Hypoxie,InfectionSuspected,Infusion,Oligurie,SIRSCritHeartRate,SIRSCritLeucos,SIRSCritTachypnea,SIRSCritTemperature,SIRSCriteria2OrMore,Diagnose,CRP,LacticAcid,Leucocytes,execution_time_minutes,remaining_time_minutes,initial
-0,start,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,high,True
-1,ER Registration,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,high,False
-2,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,medium,high,False
-3,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,medium,high,False
-4,LacticAcid,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
-5,ER Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,high,False
-6,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,high,False
-7,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,high,medium,high,False
-8,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,medium,high,False
-9,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,medium,high,False
-10,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,high,False
-11,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,medium,low,False
-12,start,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,True
-13,ER Registration,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,False
-14,ER Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,False
-15,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,False
-16,IV Liquid,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,high,high,high,False
-17,LacticAcid,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,high,high,high,False
-18,Leucocytes,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,high,high,high,False
-19,CRP,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,high,high,high,False
-20,IV Antibiotics,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,high,high,high,False
-21,Admission NC,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,high,high,high,False
-22,Release A,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,medium,medium,False
-23,archive_application,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,high,low,False
-24,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,low,False
-25,Admission IC,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
-26,start,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,low,medium,True
-27,ER Registration,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,low,medium,False
-28,ER Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,low,medium,False
-29,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,low,medium,False
-30,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,medium,medium,False
-31,Leucocytes,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,medium,high,low,medium,low,low,False
-32,CRP,False,True,True,True,True,False,False,False,True,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,low,medium,low,low,False
-33,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,low,medium,False
-34,Admission NC,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,medium,high,low,medium,False
-35,Release A,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,medium,medium,medium,low,medium,False
-36,Return ER,False,True,True,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,medium,low,medium,medium,high,low,False
-37,archive_application,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,low,low,False
-38,start,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,low,medium,True
-39,ER Registration,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,low,medium,False
-40,ER Triage,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,low,medium,False
-41,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,low,medium,False
-42,Leucocytes,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,low,low,False
-43,CRP,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,medium,low,low,False
-44,LacticAcid,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,medium,low,low,False
-45,IV Liquid,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,medium,low,medium,False
-46,IV Antibiotics,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,low,medium,False
-47,Admission NC,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,low,low,False
-48,Admission IC,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,medium,high,False
-49,Release A,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,medium,low,low,False
-50,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,medium,high,low,False
-51,archive_application,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,medium,low,low,False
-52,start,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,True
-53,ER Registration,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,False
-54,CRP,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,medium,medium,medium,medium,False
-55,Leucocytes,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,medium,medium,medium,medium,False
-56,ER Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,False
-57,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,False
-58,LacticAcid,False,True,False,True,True,False,False,False,False,False,True,False,False,False,True,True,False,False,False,True,True,True,medium,high,high,medium,high,high,False
-59,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,medium,medium,False
-60,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,high,medium,medium,False
-61,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,low,medium,False
-62,Release A,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,low,medium,False
-63,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,high,low,False
-64,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,medium,low,False
-65,start,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,high,high,True
-66,ER Registration,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,high,high,False
-67,ER Triage,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,high,high,False
-68,ER Sepsis Triage,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,high,high,False
-69,LacticAcid,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,high,high,False
-70,Leucocytes,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,high,high,high,False
-71,CRP,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,high,high,False
-72,IV Liquid,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,medium,high,high,False
-73,IV Antibiotics,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,high,high,high,False
-74,Admission NC,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,high,high,high,False
-75,Release A,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,high,high,high,False
-76,archive_application,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,low,False
-77,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,low,False
-78,start,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,low,low,low,low,low,True
-79,ER Registration,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,low,low,low,low,low,False
-80,ER Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,low,low,low,low,low,False
-81,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,low,low,low,low,low,False
-82,CRP,False,True,False,True,True,False,False,False,True,True,True,False,True,False,True,True,False,True,False,False,True,True,high,high,low,medium,high,high,False
-83,Leucocytes,False,True,False,True,True,False,False,False,True,True,True,False,True,False,True,True,False,True,False,False,True,True,high,medium,low,high,high,high,False
-84,Admission NC,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,medium,medium,high,low,low,False
-85,Release A,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,True,True,high,low,low,medium,low,low,False
-86,archive_application,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,high,low,medium,medium,low,low,False
-87,start,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,True
-88,ER Registration,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,False
-89,ER Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,False
-90,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,medium,medium,False
-91,Leucocytes,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,low,medium,medium,medium,False
-92,Admission NC,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,high,medium,medium,False
-93,Release A,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,medium,medium,False
-94,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,high,low,False
-95,archive_application,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,medium,low,medium,low,False
-96,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,medium,False
-97,CRP,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,medium,medium,medium,medium,False
-98,IV Liquid,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,low,medium,medium,False
-99,IV Antibiotics,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,medium,medium,medium,False
-100,start,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,True
-101,ER Registration,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,False
-102,ER Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,False
-103,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,False
-104,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,medium,medium,False
-105,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
-106,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,medium,medium,False
-107,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,low,medium,high,False
-108,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,medium,medium,high,False
-109,Admission IC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,medium,medium,False
-110,Release B,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,False,True,low,high,high,high,low,low,False
-111,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,medium,medium,low,False
-112,Release B,False,True,True,True,False,False,False,False,True,True,True,False,False,False,True,False,False,False,False,True,False,True,medium,high,low,medium,low,low,False
-113,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,medium,high,False
-114,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,low,medium,medium,False
-115,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,low,high,low,False
-116,Release B,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,low,low,False
-117,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,low,low,low,medium,False
-118,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,low,medium,low,medium,False
-119,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,high,low,medium,False
-120,Release B,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,high,high,low,low,False
-121,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,high,high,high,low,False
-122,Release C,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,low,high,low,medium,medium,False
-123,start,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,high,low,low,low,high,high,True
-124,ER Registration,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,False
-125,ER Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,False
-126,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,high,high,False
-127,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,low,medium,high,False
-128,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,medium,medium,high,False
-129,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,medium,medium,False
-130,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,low,medium,medium,False
-131,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,medium,medium,False
-132,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,medium,medium,medium,False
-133,Release A,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,False,True,True,high,medium,medium,medium,high,high,False
-134,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,high,low,False
-135,Release C,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,medium,medium,medium,low,low,low,False
-136,Release E,True,True,False,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,low,low,low,low,low,False
-137,Release C,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,high,low,low,False
-138,Release B,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,low,low,False
-139,LacticAcid,False,True,False,True,True,False,False,False,True,True,True,False,True,False,True,True,False,True,False,False,True,True,high,high,high,medium,high,high,False
-140,Release D,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,high,low,medium,low,low,False
-141,Admission IC,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,medium,False
-142,Release D,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,low,low,low,False
-143,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,high,low,False
-144,Release B,True,True,True,True,True,False,False,False,True,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,low,low,False
-145,Release B,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,True,False,True,False,False,False,True,medium,high,low,high,low,low,False
-146,Release C,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,low,high,low,low,low,False
-147,Admission IC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,high,medium,high,high,False
-148,Admission IC,False,True,False,True,True,False,False,False,False,False,True,False,False,False,True,True,False,False,False,True,True,True,medium,high,high,high,high,high,False
-149,Release D,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,medium,medium,medium,high,high,False
-150,Release C,False,True,True,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,False,True,True,low,high,medium,high,low,low,False
-151,Release D,False,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,low,medium,medium,high,medium,False
-152,Release E,False,False,True,True,False,False,False,False,False,False,True,False,False,False,True,False,False,True,False,True,True,True,medium,low,low,high,low,low,False
-153,Release E,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,low,low,medium,medium,low,low,False
-154,Release D,False,True,True,True,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,False,False,high,medium,low,medium,low,low,False
-155,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,high,low,False
-156,Admission IC,True,True,False,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,False,True,high,high,high,high,low,low,False
-157,Admission IC,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,medium,low,low,high,high,high,False
-158,Admission IC,False,True,False,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,high,high,high,high,high,high,False
-159,Release C,False,True,False,True,True,False,False,False,True,True,True,False,True,False,True,True,False,True,False,False,True,True,high,medium,medium,medium,high,low,False
-160,Admission IC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,high,high,high,medium,medium,False
-161,Release D,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,False,True,medium,low,high,low,low,low,False
-162,Release D,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,False,True,low,low,high,medium,low,low,False
-163,Release E,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True,False,True,high,low,low,low,low,low,False
-164,Release D,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,True,True,high,low,high,high,high,high,False
-165,Release D,False,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,False,True,low,high,high,low,low,low,False
-166,Release C,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,False,False,True,True,True,high,low,medium,medium,high,high,False
+state,last_action_name,DiagnosticArtAstrup,DiagnosticBlood,DiagnosticECG,DiagnosticIC,DiagnosticLacticAcid,DiagnosticLiquor,DiagnosticOther,DiagnosticSputum,DiagnosticUrinaryCulture,DiagnosticUrinarySediment,DiagnosticXthorax,DisfuncOrg,Hypotensie,Hypoxie,InfectionSuspected,Infusion,Oligurie,SIRSCritHeartRate,SIRSCritLeucos,SIRSCritTachypnea,SIRSCritTemperature,SIRSCriteria2OrMore,Diagnose,CRP,LacticAcid,Leucocytes,remaining_time_minutes,execution_time_minutes,initial
+0,start,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,low,True
+1,ER Registration,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,low,False
+2,Leucocytes,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,high,medium,high,high,high,False
+3,CRP,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,high,medium,medium,high,high,False
+4,LacticAcid,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,high,medium,high,medium,medium,False
+5,ER Triage,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,False
+6,ER Sepsis Triage,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,low,False
+7,IV Liquid,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,medium,high,low,medium,medium,False
+8,IV Antibiotics,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,medium,high,medium,high,medium,False
+9,Admission NC,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
+10,Release A,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,medium,medium,medium,medium,high,False
+11,archive_application,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,medium,medium,medium,low,medium,False
+12,start,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,medium,True
+13,ER Registration,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,medium,False
+14,ER Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,medium,False
+15,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,medium,False
+16,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,low,low,medium,medium,False
+17,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,high,low,high,high,False
+18,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,high,high,False
+19,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,high,high,False
+20,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,medium,medium,False
+21,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,medium,medium,False
+22,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,medium,medium,False
+23,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,low,medium,False
+24,start,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,True
+25,ER Registration,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,high,medium,False
+26,ER Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,high,medium,False
+27,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,False
+28,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,low,low,medium,medium,medium,False
+29,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,high,high,False
+30,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,medium,high,medium,False
+31,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
+32,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
+33,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,medium,False
+34,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,high,high,False
+35,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,medium,medium,medium,False
+36,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,low,high,False
+37,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,medium,low,medium,False
+38,LacticAcid,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,low,high,low,high,high,False
+39,Admission IC,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,high,False
+40,CRP,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,high,high,False
+41,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,medium,high,medium,low,False
+42,Leucocytes,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,low,False
+43,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,low,high,False
+44,start,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,high,high,True
+45,ER Registration,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,high,high,False
+46,ER Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,high,high,False
+47,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,low,high,high,False
+48,Leucocytes,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,medium,medium,False
+49,IV Liquid,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,low,low,medium,high,high,False
+50,IV Antibiotics,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,high,high,False
+51,Admission NC,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,high,high,high,False
+52,Admission IC,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,high,False
+53,Release A,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,high,high,False
+54,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,medium,low,high,False
+55,archive_application,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,medium,medium,low,high,False
+56,start,False,missing,False,missing,missing,False,False,False,False,False,False,False,False,False,True,missing,False,missing,False,missing,missing,True,high,low,low,low,medium,medium,True
+57,ER Registration,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,low,False
+58,CRP,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,medium,medium,False
+59,Leucocytes,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,medium,medium,False
+60,ER Triage,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,low,False
+61,ER Sepsis Triage,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,low,False
+62,LacticAcid,False,True,False,True,True,False,False,False,False,False,True,False,False,False,True,True,False,False,False,True,True,True,high,medium,high,medium,high,high,False
+63,IV Liquid,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,low,low,low,medium,medium,False
+64,IV Antibiotics,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,medium,medium,medium,False
+65,Admission NC,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,medium,medium,False
+66,Release A,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,low,low,low,False
+67,Return ER,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,low,medium,low,low,high,False
+68,archive_application,False,True,False,True,True,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,medium,medium,low,low,low,False
+69,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,low,False
+70,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,low,False
+71,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,medium,low,low,low,low,False
+72,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,medium,medium,medium,medium,medium,False
+73,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,medium,medium,medium,low,high,False
+74,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,medium,medium,low,low,medium,False
+75,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,low,medium,medium,False
+76,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,low,medium,low,medium,medium,False
+77,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,low,low,low,medium,low,False
+78,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,medium,medium,medium,low,low,False
+79,ER Sepsis Triage,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,high,high,False
+80,start,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,low,high,medium,True
+81,ER Registration,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,low,medium,medium,False
+82,ER Triage,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,low,medium,medium,False
+83,ER Sepsis Triage,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,low,medium,medium,False
+84,Leucocytes,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,low,medium,high,medium,False
+85,CRP,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,low,medium,high,high,False
+86,Admission NC,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,low,medium,high,medium,False
+87,Release A,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,low,high,medium,False
+88,archive_application,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,low,medium,low,medium,False
+89,Return ER,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,low,low,low,high,False
+90,LacticAcid,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,high,high,medium,False
+91,Leucocytes,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,medium,False
+92,IV Liquid,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,high,high,False
+93,IV Antibiotics,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,high,high,False
+94,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,medium,medium,medium,False
+95,Admission IC,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,high,high,False
+96,Leucocytes,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,high,high,high,high,False
+97,LacticAcid,True,True,True,True,True,False,False,False,True,True,True,True,False,False,True,True,False,True,True,True,False,True,medium,high,high,high,low,low,False
+98,CRP,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,high,high,False
+99,Release B,True,True,True,True,True,False,False,False,True,True,True,True,False,False,True,True,False,True,True,True,False,True,medium,high,high,high,low,low,False
+100,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,high,high,low,high,False
+101,LacticAcid,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,high,medium,high,high,False
+102,Release B,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,medium,high,medium,high,low,low,False
+103,Admission IC,False,True,False,True,False,False,False,False,False,False,False,False,False,False,True,True,False,True,False,False,True,True,medium,high,medium,high,low,low,False
+104,Release B,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,False,True,True,medium,high,high,high,low,low,False
+105,archive_application,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,low,low,False
+106,IV Liquid,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,low,False
+107,Release B,False,True,True,True,False,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,high,low,low,False
+108,Admission IC,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,high,high,low,high,medium,False
+109,Return ER,True,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,True,True,low,low,medium,low,low,high,False
+110,LacticAcid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,medium,False
+111,Release C,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,high,low,high,medium,medium,medium,False
+112,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,medium,low,low,False
+113,Admission NC,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,medium,False
+114,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,low,low,False
+115,archive_application,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,low,low,False
+116,ER Sepsis Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,low,low,False
+117,Release B,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,True,False,True,False,False,True,True,medium,low,low,low,low,low,False
+118,Release C,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,low,low,False
+119,Release E,True,True,False,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,low,low,low,low,low,False
+120,Release B,True,False,True,True,False,False,False,False,False,False,True,True,True,False,True,True,False,True,False,True,False,True,low,low,low,low,low,low,False
+121,Release B,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,high,high,low,low,False
+122,Release D,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,medium,low,medium,low,low,False
+123,ER Triage,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,high,high,medium,low,False
+124,Release A,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,low,low,False
+125,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,medium,high,medium,low,medium,False
+126,ER Registration,False,True,True,True,True,False,False,False,False,True,True,False,False,False,True,True,False,True,False,False,True,True,medium,high,low,low,low,low,False
+127,ER Triage,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,low,high,low,low,False
+128,Admission IC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,low,medium,medium,low,False
+129,Admission IC,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,medium,high,high,high,medium,low,False
+130,Release D,True,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,high,low,low,False
+131,Release C,False,True,True,True,True,False,False,False,True,True,True,False,False,False,False,False,False,True,False,False,False,False,high,low,low,low,low,low,False
+132,Release C,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,low,low,False
+133,Return ER,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,low,low,False
+134,Release D,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,high,high,medium,medium,high,high,False
+135,Admission IC,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,high,high,high,False
+136,Release C,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,low,low,low,high,low,low,False
+137,Release D,False,True,True,True,True,False,False,False,True,True,True,True,True,False,True,True,False,True,False,True,False,True,low,medium,high,low,low,low,False
+138,Release E,False,False,True,True,False,False,False,False,False,False,True,False,False,False,True,False,False,True,False,True,True,True,high,low,low,medium,low,low,False
+139,Release E,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,high,low,low,low,low,low,False
+140,Release B,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,low,low,False
+141,Release B,False,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,True,True,low,high,medium,high,low,low,False
+142,Release A,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,high,high,high,False
+143,Return ER,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,low,high,low,high,False
+144,Admission IC,False,True,False,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,high,high,medium,low,high,high,False
+145,Release C,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,high,low,medium,medium,high,high,False
+146,Release D,True,True,True,True,True,False,False,False,False,False,True,False,False,False,True,True,False,True,False,True,False,True,high,low,medium,low,high,high,False
+147,start,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,medium,high,low,low,low,low,True
+148,Release D,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,True,True,high,low,high,medium,high,high,False
+149,IV Liquid,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,False,True,True,low,medium,medium,high,medium,low,False
+150,IV Antibiotics,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,low,medium,high,high,high,False
+151,Admission NC,False,True,True,True,True,False,False,False,True,True,True,False,False,False,True,True,False,True,False,True,True,True,low,medium,medium,high,high,high,False
