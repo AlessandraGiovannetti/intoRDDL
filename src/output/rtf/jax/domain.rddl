@@ -1,0 +1,72 @@
+domain mdp_process_domain {
+
+    requirements = { reward-deterministic };
+
+    types {
+        state : { @s0, @s1, @s2, @s3, @s4, @s5, @s6, @s7, @s8, @s9, @s10, @s11, @s12, @s13, @s14, @s15, @s16, @s17, @s18, @s19, @s20, @s21, @s22, @s23, @s24, @s25, @s26, @s27, @s28, @s29, @s30, @s31, @s32, @s33, @s34, @s35, @s36, @s37, @s38, @s39, @s40, @s41, @s42, @s43, @s44, @s45, @s46, @s47, @s48, @s49, @s50, @s51, @s52, @s53, @s54, @s55, @s56, @s57, @s58, @s59, @s60, @s61, @s62, @s63, @s64, @s65, @s66, @s67, @s68, @s69, @s70, @s71, @s72, @s73, @s74, @s75, @s76, @s77, @s78, @s79, @s80, @s81, @s82, @s83, @s84, @s85, @s86, @s87, @s88, @s89, @s90, @s91, @s92, @s93, @s94, @s95, @s96, @s97, @s98, @s99, @s100, @s101, @s102, @s103, @s104, @s105, @s106, @s107, @s108 };
+        activity : { @a_Add_penalty, @a_Appeal_to_Judge, @a_Create_Fine, @a_Insert_Date_Appeal_to_Prefecture, @a_Insert_Fine_Notification, @a_Notify_Result_Appeal_to_Offender, @a_Payment, @a_Receive_Result_Appeal_from_Prefecture, @a_Send_Appeal_to_Prefecture, @a_Send_Fine, @a_Send_for_Credit_Collection, @a_archive_application };
+        last_action_name_t : { @last_action_name_Add_penalty, @last_action_name_Appeal_to_Judge, @last_action_name_Create_Fine, @last_action_name_Insert_Date_Appeal_to_Prefecture, @last_action_name_Insert_Fine_Notification, @last_action_name_Notify_Result_Appeal_to_Offender, @last_action_name_Payment, @last_action_name_Receive_Result_Appeal_from_Prefecture, @last_action_name_Send_Appeal_to_Prefecture, @last_action_name_Send_Fine, @last_action_name_Send_for_Credit_Collection, @last_action_name_archive_application, @last_action_name_start };
+        vehicleclass_t : { @vehicleclass_A, @vehicleclass_C, @vehicleclass_M };
+        lastsent_t : { @lastsent_C, @lastsent_N, @lastsent_P, @lastsent_missing };
+        notificationtype_t : { @notificationtype_P, @notificationtype_missing };
+        dismissal_t : { @dismissal_NIL };
+    };
+
+    pvariables {
+
+        // ---- MDP structure (filled in the instance) ----
+        P(state, activity, state) : { non-fluent, real, default = 0.0 };
+        VALID(state, activity)    : { non-fluent, bool, default = false };
+        TERMINAL(state)           : { non-fluent, bool, default = false };
+        TERMINAL_BONUS            : { non-fluent, real, default = 10.0 };
+        INVALID_PENALTY           : { non-fluent, real, default = 1.0 };
+
+        // ---- state attributes: lookup tables indexed by the abstract state ----
+        LAST_ACTION_NAME(state) : { non-fluent, last_action_name_t, default = @last_action_name_Add_penalty };  // last_action_name
+        ARTICLE(state) : { non-fluent, int, default = 0 };  // article
+        VEHICLECLASS(state) : { non-fluent, vehicleclass_t, default = @vehicleclass_A };  // vehicleClass
+        LASTSENT(state) : { non-fluent, lastsent_t, default = @lastsent_C };  // lastSent
+        NOTIFICATIONTYPE(state) : { non-fluent, notificationtype_t, default = @notificationtype_P };  // notificationType
+        DISMISSAL(state) : { non-fluent, dismissal_t, default = @dismissal_NIL };  // dismissal
+        RESOURCE(state) : { non-fluent, real, default = 0.0 };  // Resource
+        AMOUNT(state) : { non-fluent, real, default = 0.0 };  // amount
+        POINTS(state) : { non-fluent, real, default = 0.0 };  // points
+        EXPENSE(state) : { non-fluent, real, default = 0.0 };  // expense
+        REMAINING_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // remaining_time_minutes
+        EXECUTION_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // execution_time_minutes
+
+        // ---- dynamics ----
+        cur : { state-fluent, state, default = @s0 };
+        do(activity) : { action-fluent, bool, default = false };
+    };
+
+    cpfs {
+        // observed (cur, action): empirical distribution P;
+        // no action / action never observed from cur: self-loop.
+        cur' = Discrete_{?s2 : state}(
+                   (sum_{?a : activity}[ do(?a) * P(cur, ?a, ?s2) ])
+                 + (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+                   * (if (?s2 == cur) then 1.0 else 0.0)
+               );
+    };
+
+    // paid only on transitions that leave a non-terminal state:
+    // terminal states are absorbing and give 0 afterwards.
+    reward = if (~TERMINAL(cur)) then (
+              TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)
+            - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+            - 0.0001 * REMAINING_TIME_MINUTES(cur')
+        ) else 0.0;
+
+    // only actions observed in the log from the current state are allowed
+    // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).
+    // pyRDDLGym checks it with enforce_action_constraints=True; JaxPlan only
+    // reports violations, so the penalty above is what drives its optimisation.
+    action-preconditions {
+        forall_{?a : activity}[ do(?a) => VALID(cur, ?a) ];
+    };
+
+    termination {
+        TERMINAL(cur);
+    };
+}

@@ -1,0 +1,80 @@
+domain mdp_process_domain {
+
+    requirements = { reward-deterministic };
+
+    types {
+        state : { @s0, @s1, @s2, @s3, @s4, @s5, @s6, @s7, @s8, @s9, @s10, @s11, @s12, @s13, @s14, @s15, @s16, @s17, @s18, @s19, @s20, @s21, @s22, @s23, @s24, @s25, @s26, @s27, @s28, @s29, @s30, @s31, @s32, @s33, @s34, @s35, @s36, @s37, @s38, @s39, @s40, @s41, @s42, @s43, @s44, @s45, @s46, @s47, @s48, @s49, @s50, @s51, @s52, @s53, @s54, @s55, @s56, @s57, @s58, @s59, @s60, @s61, @s62, @s63, @s64, @s65, @s66, @s67, @s68, @s69, @s70, @s71, @s72, @s73, @s74, @s75, @s76, @s77, @s78, @s79, @s80, @s81, @s82, @s83, @s84, @s85, @s86, @s87, @s88, @s89, @s90, @s91, @s92, @s93, @s94, @s95, @s96, @s97, @s98, @s99, @s100, @s101, @s102, @s103, @s104, @s105, @s106, @s107, @s108, @s109, @s110, @s111, @s112, @s113, @s114, @s115, @s116, @s117, @s118, @s119, @s120, @s121, @s122, @s123, @s124, @s125, @s126, @s127, @s128, @s129, @s130, @s131, @s132, @s133, @s134, @s135, @s136, @s137, @s138, @s139, @s140, @s141, @s142, @s143, @s144, @s145, @s146, @s147, @s148, @s149, @s150, @s151, @s152, @s153, @s154, @s155, @s156, @s157, @s158, @s159, @s160, @s161, @s162, @s163, @s164, @s165, @s166, @s167, @s168, @s169, @s170, @s171, @s172, @s173, @s174, @s175, @s176, @s177, @s178, @s179, @s180, @s181, @s182, @s183, @s184, @s185, @s186, @s187, @s188, @s189, @s190, @s191, @s192, @s193, @s194, @s195, @s196, @s197, @s198, @s199, @s200, @s201, @s202, @s203, @s204, @s205, @s206, @s207, @s208, @s209, @s210, @s211, @s212, @s213, @s214, @s215, @s216, @s217, @s218, @s219, @s220, @s221, @s222, @s223, @s224, @s225, @s226, @s227, @s228, @s229, @s230, @s231, @s232, @s233, @s234, @s235, @s236, @s237, @s238, @s239, @s240, @s241, @s242, @s243, @s244, @s245, @s246, @s247, @s248, @s249, @s250, @s251, @s252, @s253, @s254, @s255, @s256, @s257, @s258, @s259, @s260, @s261, @s262, @s263, @s264, @s265, @s266, @s267, @s268, @s269, @s270, @s271, @s272, @s273, @s274, @s275, @s276, @s277, @s278, @s279, @s280, @s281, @s282, @s283, @s284, @s285, @s286, @s287, @s288, @s289, @s290, @s291, @s292, @s293, @s294, @s295, @s296, @s297, @s298, @s299, @s300, @s301, @s302, @s303, @s304, @s305, @s306, @s307, @s308, @s309, @s310, @s311, @s312, @s313, @s314, @s315, @s316, @s317, @s318, @s319, @s320, @s321, @s322, @s323, @s324, @s325, @s326, @s327, @s328, @s329, @s330, @s331, @s332, @s333, @s334, @s335, @s336, @s337, @s338, @s339, @s340, @s341, @s342, @s343, @s344, @s345, @s346, @s347, @s348, @s349, @s350 };
+        activity : { @a_Declaration_APPROVED_by_ADMINISTRATION, @a_Declaration_APPROVED_by_BUDGET_OWNER, @a_Declaration_APPROVED_by_PRE_APPROVER, @a_Declaration_APPROVED_by_SUPERVISOR, @a_Declaration_FINAL_APPROVED_by_DIRECTOR, @a_Declaration_FINAL_APPROVED_by_SUPERVISOR, @a_Declaration_REJECTED_by_ADMINISTRATION, @a_Declaration_REJECTED_by_BUDGET_OWNER, @a_Declaration_REJECTED_by_DIRECTOR, @a_Declaration_REJECTED_by_EMPLOYEE, @a_Declaration_REJECTED_by_MISSING, @a_Declaration_REJECTED_by_PRE_APPROVER, @a_Declaration_REJECTED_by_SUPERVISOR, @a_Declaration_SAVED_by_EMPLOYEE, @a_Declaration_SUBMITTED_by_EMPLOYEE, @a_End_trip, @a_Payment_Handled, @a_Permit_APPROVED_by_ADMINISTRATION, @a_Permit_APPROVED_by_BUDGET_OWNER, @a_Permit_APPROVED_by_PRE_APPROVER, @a_Permit_APPROVED_by_SUPERVISOR, @a_Permit_FINAL_APPROVED_by_DIRECTOR, @a_Permit_FINAL_APPROVED_by_SUPERVISOR, @a_Permit_FOR_APPROVAL_by_ADMINISTRATION, @a_Permit_FOR_APPROVAL_by_SUPERVISOR, @a_Permit_REJECTED_by_ADMINISTRATION, @a_Permit_REJECTED_by_BUDGET_OWNER, @a_Permit_REJECTED_by_DIRECTOR, @a_Permit_REJECTED_by_EMPLOYEE, @a_Permit_REJECTED_by_MISSING, @a_Permit_REJECTED_by_PRE_APPROVER, @a_Permit_REJECTED_by_SUPERVISOR, @a_Permit_SAVED_by_EMPLOYEE, @a_Permit_SUBMITTED_by_EMPLOYEE, @a_Request_For_Payment_APPROVED_by_ADMINISTRATION, @a_Request_For_Payment_APPROVED_by_BUDGET_OWNER, @a_Request_For_Payment_APPROVED_by_PRE_APPROVER, @a_Request_For_Payment_APPROVED_by_SUPERVISOR, @a_Request_For_Payment_FINAL_APPROVED_by_DIRECTOR, @a_Request_For_Payment_FINAL_APPROVED_by_SUPERVISOR, @a_Request_For_Payment_REJECTED_by_ADMINISTRATION, @a_Request_For_Payment_REJECTED_by_BUDGET_OWNER, @a_Request_For_Payment_REJECTED_by_EMPLOYEE, @a_Request_For_Payment_REJECTED_by_MISSING, @a_Request_For_Payment_REJECTED_by_PRE_APPROVER, @a_Request_For_Payment_REJECTED_by_SUPERVISOR, @a_Request_For_Payment_SAVED_by_EMPLOYEE, @a_Request_For_Payment_SUBMITTED_by_EMPLOYEE, @a_Request_Payment, @a_Send_Reminder, @a_Start_trip, @a_archive_application };
+        last_action_name_t : { @last_action_name_Declaration_APPROVED_by_ADMINISTRATION, @last_action_name_Declaration_APPROVED_by_BUDGET_OWNER, @last_action_name_Declaration_APPROVED_by_PRE_APPROVER, @last_action_name_Declaration_APPROVED_by_SUPERVISOR, @last_action_name_Declaration_FINAL_APPROVED_by_DIRECTOR, @last_action_name_Declaration_FINAL_APPROVED_by_SUPERVISOR, @last_action_name_Declaration_REJECTED_by_ADMINISTRATION, @last_action_name_Declaration_REJECTED_by_BUDGET_OWNER, @last_action_name_Declaration_REJECTED_by_DIRECTOR, @last_action_name_Declaration_REJECTED_by_EMPLOYEE, @last_action_name_Declaration_REJECTED_by_MISSING, @last_action_name_Declaration_REJECTED_by_PRE_APPROVER, @last_action_name_Declaration_REJECTED_by_SUPERVISOR, @last_action_name_Declaration_SAVED_by_EMPLOYEE, @last_action_name_Declaration_SUBMITTED_by_EMPLOYEE, @last_action_name_End_trip, @last_action_name_Payment_Handled, @last_action_name_Permit_APPROVED_by_ADMINISTRATION, @last_action_name_Permit_APPROVED_by_BUDGET_OWNER, @last_action_name_Permit_APPROVED_by_PRE_APPROVER, @last_action_name_Permit_APPROVED_by_SUPERVISOR, @last_action_name_Permit_FINAL_APPROVED_by_DIRECTOR, @last_action_name_Permit_FINAL_APPROVED_by_SUPERVISOR, @last_action_name_Permit_FOR_APPROVAL_by_ADMINISTRATION, @last_action_name_Permit_FOR_APPROVAL_by_SUPERVISOR, @last_action_name_Permit_REJECTED_by_ADMINISTRATION, @last_action_name_Permit_REJECTED_by_BUDGET_OWNER, @last_action_name_Permit_REJECTED_by_DIRECTOR, @last_action_name_Permit_REJECTED_by_EMPLOYEE, @last_action_name_Permit_REJECTED_by_MISSING, @last_action_name_Permit_REJECTED_by_PRE_APPROVER, @last_action_name_Permit_REJECTED_by_SUPERVISOR, @last_action_name_Permit_SAVED_by_EMPLOYEE, @last_action_name_Permit_SUBMITTED_by_EMPLOYEE, @last_action_name_Request_For_Payment_APPROVED_by_ADMINISTRATION, @last_action_name_Request_For_Payment_APPROVED_by_BUDGET_OWNER, @last_action_name_Request_For_Payment_APPROVED_by_PRE_APPROVER, @last_action_name_Request_For_Payment_APPROVED_by_SUPERVISOR, @last_action_name_Request_For_Payment_FINAL_APPROVED_by_DIRECTOR, @last_action_name_Request_For_Payment_FINAL_APPROVED_by_SUPERVISOR, @last_action_name_Request_For_Payment_REJECTED_by_ADMINISTRATION, @last_action_name_Request_For_Payment_REJECTED_by_BUDGET_OWNER, @last_action_name_Request_For_Payment_REJECTED_by_EMPLOYEE, @last_action_name_Request_For_Payment_REJECTED_by_MISSING, @last_action_name_Request_For_Payment_REJECTED_by_PRE_APPROVER, @last_action_name_Request_For_Payment_REJECTED_by_SUPERVISOR, @last_action_name_Request_For_Payment_SAVED_by_EMPLOYEE, @last_action_name_Request_For_Payment_SUBMITTED_by_EMPLOYEE, @last_action_name_Request_Payment, @last_action_name_Send_Reminder, @last_action_name_Start_trip, @last_action_name_archive_application, @last_action_name_start };
+        organizationalentity_t : { @organizationalentity_organizational_unit_65454, @organizationalentity_organizational_unit_65455, @organizationalentity_organizational_unit_65456, @organizationalentity_organizational_unit_65457, @organizationalentity_organizational_unit_65458, @organizationalentity_organizational_unit_65459, @organizationalentity_organizational_unit_65460, @organizationalentity_organizational_unit_65461, @organizationalentity_organizational_unit_65464, @organizationalentity_organizational_unit_65466 };
+        tasknumber_t : { @tasknumber_missing, @tasknumber_task_427 };
+        cost_type_0_t : { @cost_type_0_v_0_0, @cost_type_0_missing };
+        project_0_t : { @project_0_missing, @project_0_project_503 };
+        resource_t : { @resource_STAFF_MEMBER, @resource_SYSTEM };
+        role_t : { @role_ADMINISTRATION, @role_BUDGET_OWNER, @role_DIRECTOR, @role_EMPLOYEE, @role_PRE_APPROVER, @role_SUPERVISOR, @role_UNDEFINED, @role_missing };
+    };
+
+    pvariables {
+
+        // ---- MDP structure (filled in the instance) ----
+        P(state, activity, state) : { non-fluent, real, default = 0.0 };
+        VALID(state, activity)    : { non-fluent, bool, default = false };
+        TERMINAL(state)           : { non-fluent, bool, default = false };
+        TERMINAL_BONUS            : { non-fluent, real, default = 10.0 };
+        INVALID_PENALTY           : { non-fluent, real, default = 1.0 };
+
+        // ---- state attributes: lookup tables indexed by the abstract state ----
+        LAST_ACTION_NAME(state) : { non-fluent, last_action_name_t, default = @last_action_name_Declaration_APPROVED_by_ADMINISTRATION };  // last_action_name
+        ORGANIZATIONALENTITY(state) : { non-fluent, organizationalentity_t, default = @organizationalentity_organizational_unit_65454 };  // OrganizationalEntity
+        TASKNUMBER(state) : { non-fluent, tasknumber_t, default = @tasknumber_missing };  // TaskNumber
+        OVERSPENT(state) : { non-fluent, bool, default = false };  // Overspent
+        COST_TYPE_0(state) : { non-fluent, cost_type_0_t, default = @cost_type_0_v_0_0 };  // Cost Type_0
+        PROJECT_0(state) : { non-fluent, project_0_t, default = @project_0_missing };  // Project_0
+        RESOURCE(state) : { non-fluent, resource_t, default = @resource_STAFF_MEMBER };  // Resource
+        ROLE(state) : { non-fluent, role_t, default = @role_ADMINISTRATION };  // Role
+        PROJECTNUMBER(state) : { non-fluent, real, default = 0.0 };  // ProjectNumber
+        ACTIVITYNUMBER(state) : { non-fluent, real, default = 0.0 };  // ActivityNumber
+        BUDGETNUMBER(state) : { non-fluent, real, default = 0.0 };  // BudgetNumber
+        TASK_0(state) : { non-fluent, real, default = 0.0 };  // Task_0
+        TOTALDECLARED(state) : { non-fluent, real, default = 0.0 };  // TotalDeclared
+        REQUESTEDAMOUNT_0(state) : { non-fluent, real, default = 0.0 };  // RequestedAmount_0
+        REQUESTEDBUDGET(state) : { non-fluent, real, default = 0.0 };  // RequestedBudget
+        OVERSPENTAMOUNT(state) : { non-fluent, real, default = 0.0 };  // OverspentAmount
+        REMAINING_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // remaining_time_minutes
+        EXECUTION_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // execution_time_minutes
+
+        // ---- dynamics ----
+        cur : { state-fluent, state, default = @s0 };
+        do(activity) : { action-fluent, bool, default = false };
+    };
+
+    cpfs {
+        // observed (cur, action): empirical distribution P;
+        // no action / action never observed from cur: self-loop.
+        cur' = Discrete_{?s2 : state}(
+                   (sum_{?a : activity}[ do(?a) * P(cur, ?a, ?s2) ])
+                 + (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+                   * (if (?s2 == cur) then 1.0 else 0.0)
+               );
+    };
+
+    // paid only on transitions that leave a non-terminal state:
+    // terminal states are absorbing and give 0 afterwards.
+    reward = if (~TERMINAL(cur)) then (
+              TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)
+            - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+            - 0.0001 * REMAINING_TIME_MINUTES(cur')
+        ) else 0.0;
+
+    // only actions observed in the log from the current state are allowed
+    // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).
+    // pyRDDLGym checks it with enforce_action_constraints=True; JaxPlan only
+    // reports violations, so the penalty above is what drives its optimisation.
+    action-preconditions {
+        forall_{?a : activity}[ do(?a) => VALID(cur, ?a) ];
+    };
+
+    termination {
+        TERMINAL(cur);
+    };
+}

@@ -1,0 +1,61 @@
+domain mdp_process_domain {
+
+    requirements = { reward-deterministic };
+
+    types {
+        state : { @s0, @s1, @s2, @s3, @s4, @s5, @s6, @s7, @s8, @s9, @s10, @s11, @s12, @s13, @s14, @s15, @s16, @s17, @s18, @s19, @s20, @s21, @s22, @s23, @s24, @s25, @s26, @s27, @s28, @s29, @s30, @s31, @s32, @s33, @s34, @s35, @s36, @s37, @s38, @s39, @s40, @s41, @s42, @s43, @s44, @s45, @s46, @s47, @s48, @s49, @s50, @s51, @s52, @s53, @s54, @s55, @s56, @s57, @s58, @s59, @s60, @s61, @s62, @s63, @s64, @s65, @s66, @s67, @s68, @s69, @s70, @s71, @s72, @s73, @s74, @s75, @s76, @s77, @s78, @s79, @s80, @s81, @s82, @s83, @s84, @s85, @s86, @s87, @s88, @s89, @s90, @s91, @s92, @s93, @s94, @s95, @s96, @s97, @s98, @s99, @s100, @s101, @s102, @s103, @s104, @s105, @s106, @s107, @s108, @s109, @s110, @s111, @s112, @s113, @s114, @s115, @s116, @s117, @s118, @s119, @s120, @s121, @s122, @s123, @s124, @s125, @s126, @s127, @s128, @s129, @s130, @s131, @s132, @s133, @s134, @s135, @s136, @s137, @s138, @s139, @s140, @s141, @s142, @s143, @s144, @s145, @s146, @s147, @s148, @s149, @s150, @s151, @s152, @s153, @s154, @s155, @s156, @s157, @s158, @s159, @s160, @s161, @s162, @s163, @s164, @s165, @s166, @s167, @s168, @s169, @s170, @s171, @s172, @s173, @s174, @s175, @s176, @s177, @s178, @s179, @s180, @s181, @s182, @s183, @s184, @s185, @s186 };
+        activity : { @a_A_ACCEPTED, @a_A_ACTIVATED, @a_A_APPROVED, @a_A_CANCELLED, @a_A_DECLINED, @a_A_FINALIZED, @a_A_PARTLYSUBMITTED, @a_A_PREACCEPTED, @a_A_REGISTERED, @a_A_SUBMITTED, @a_O_ACCEPTED, @a_O_CANCELLED, @a_O_CREATED, @a_O_DECLINED, @a_O_SELECTED, @a_O_SENT, @a_O_SENT_BACK, @a_W_Afhandelen_leads, @a_W_Beoordelen_fraude, @a_W_Completeren_aanvraag, @a_W_Nabellen_incomplete_dossiers, @a_W_Nabellen_offertes, @a_W_Valideren_aanvraag, @a_archive_application };
+        last_action_name_t : { @last_action_name_A_ACCEPTED, @last_action_name_A_ACTIVATED, @last_action_name_A_APPROVED, @last_action_name_A_CANCELLED, @last_action_name_A_DECLINED, @last_action_name_A_FINALIZED, @last_action_name_A_PARTLYSUBMITTED, @last_action_name_A_PREACCEPTED, @last_action_name_A_REGISTERED, @last_action_name_A_SUBMITTED, @last_action_name_O_ACCEPTED, @last_action_name_O_CANCELLED, @last_action_name_O_CREATED, @last_action_name_O_DECLINED, @last_action_name_O_SELECTED, @last_action_name_O_SENT, @last_action_name_O_SENT_BACK, @last_action_name_W_Afhandelen_leads, @last_action_name_W_Beoordelen_fraude, @last_action_name_W_Completeren_aanvraag, @last_action_name_W_Nabellen_incomplete_dossiers, @last_action_name_W_Nabellen_offertes, @last_action_name_W_Valideren_aanvraag, @last_action_name_archive_application, @last_action_name_start };
+    };
+
+    pvariables {
+
+        // ---- MDP structure (filled in the instance) ----
+        P(state, activity, state) : { non-fluent, real, default = 0.0 };
+        VALID(state, activity)    : { non-fluent, bool, default = false };
+        TERMINAL(state)           : { non-fluent, bool, default = false };
+        TERMINAL_BONUS            : { non-fluent, real, default = 10.0 };
+        INVALID_PENALTY           : { non-fluent, real, default = 1.0 };
+
+        // ---- state attributes: lookup tables indexed by the abstract state ----
+        LAST_ACTION_NAME(state) : { non-fluent, last_action_name_t, default = @last_action_name_A_ACCEPTED };  // last_action_name
+        ORG_RESOURCE(state) : { non-fluent, int, default = 0 };  // org:resource
+        AMOUNT_REQ(state) : { non-fluent, real, default = 0.0 };  // AMOUNT_REQ
+        REMAINING_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // remaining_time_minutes
+        EXECUTION_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // execution_time_minutes
+
+        // ---- dynamics ----
+        cur : { state-fluent, state, default = @s0 };
+        do(activity) : { action-fluent, bool, default = false };
+    };
+
+    cpfs {
+        // observed (cur, action): empirical distribution P;
+        // no action / action never observed from cur: self-loop.
+        cur' = Discrete_{?s2 : state}(
+                   (sum_{?a : activity}[ do(?a) * P(cur, ?a, ?s2) ])
+                 + (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+                   * (if (?s2 == cur) then 1.0 else 0.0)
+               );
+    };
+
+    // paid only on transitions that leave a non-terminal state:
+    // terminal states are absorbing and give 0 afterwards.
+    reward = if (~TERMINAL(cur)) then (
+              TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)
+            - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+            - 0.0001 * REMAINING_TIME_MINUTES(cur')
+        ) else 0.0;
+
+    // only actions observed in the log from the current state are allowed
+    // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).
+    // pyRDDLGym checks it with enforce_action_constraints=True; JaxPlan only
+    // reports violations, so the penalty above is what drives its optimisation.
+    action-preconditions {
+        forall_{?a : activity}[ do(?a) => VALID(cur, ?a) ];
+    };
+
+    termination {
+        TERMINAL(cur);
+    };
+}

@@ -1,0 +1,88 @@
+domain mdp_process_domain {
+
+    requirements = { reward-deterministic };
+
+    types {
+        state : { @s0, @s1, @s2, @s3, @s4, @s5, @s6, @s7, @s8, @s9, @s10, @s11, @s12, @s13, @s14, @s15, @s16, @s17, @s18, @s19, @s20, @s21, @s22, @s23, @s24, @s25, @s26, @s27, @s28, @s29, @s30, @s31, @s32, @s33, @s34, @s35, @s36, @s37, @s38, @s39, @s40, @s41, @s42, @s43, @s44, @s45, @s46, @s47, @s48, @s49, @s50, @s51, @s52, @s53, @s54, @s55, @s56, @s57, @s58, @s59, @s60, @s61, @s62, @s63, @s64, @s65, @s66, @s67, @s68, @s69, @s70, @s71, @s72, @s73, @s74, @s75, @s76, @s77, @s78, @s79, @s80, @s81, @s82, @s83, @s84, @s85, @s86, @s87, @s88, @s89, @s90, @s91, @s92, @s93, @s94, @s95, @s96, @s97, @s98, @s99, @s100, @s101, @s102, @s103, @s104, @s105, @s106, @s107, @s108, @s109, @s110, @s111, @s112, @s113, @s114, @s115, @s116, @s117, @s118, @s119, @s120, @s121, @s122, @s123, @s124, @s125, @s126, @s127, @s128, @s129, @s130, @s131, @s132, @s133, @s134, @s135, @s136, @s137, @s138, @s139, @s140, @s141, @s142, @s143, @s144, @s145, @s146, @s147, @s148, @s149, @s150, @s151 };
+        activity : { @a_Admission_IC, @a_Admission_NC, @a_CRP, @a_ER_Registration, @a_ER_Sepsis_Triage, @a_ER_Triage, @a_IV_Antibiotics, @a_IV_Liquid, @a_LacticAcid, @a_Leucocytes, @a_Release_A, @a_Release_B, @a_Release_C, @a_Release_D, @a_Release_E, @a_Return_ER, @a_archive_application };
+        last_action_name_t : { @last_action_name_Admission_IC, @last_action_name_Admission_NC, @last_action_name_CRP, @last_action_name_ER_Registration, @last_action_name_ER_Sepsis_Triage, @last_action_name_ER_Triage, @last_action_name_IV_Antibiotics, @last_action_name_IV_Liquid, @last_action_name_LacticAcid, @last_action_name_Leucocytes, @last_action_name_Release_A, @last_action_name_Release_B, @last_action_name_Release_C, @last_action_name_Release_D, @last_action_name_Release_E, @last_action_name_Return_ER, @last_action_name_archive_application, @last_action_name_start };
+        org_group_t : { @org_group_na, @org_group_A, @org_group_B, @org_group_C, @org_group_E, @org_group_F, @org_group_I, @org_group_J, @org_group_O, @org_group_P, @org_group_W };
+    };
+
+    pvariables {
+
+        // ---- MDP structure (filled in the instance) ----
+        P(state, activity, state) : { non-fluent, real, default = 0.0 };
+        VALID(state, activity)    : { non-fluent, bool, default = false };
+        TERMINAL(state)           : { non-fluent, bool, default = false };
+        TERMINAL_BONUS            : { non-fluent, real, default = 10.0 };
+        INVALID_PENALTY           : { non-fluent, real, default = 1.0 };
+
+        // ---- state attributes: lookup tables indexed by the abstract state ----
+        LAST_ACTION_NAME(state) : { non-fluent, last_action_name_t, default = @last_action_name_Admission_IC };  // last_action_name
+        DIAGNOSTICARTASTRUP(state) : { non-fluent, bool, default = false };  // DiagnosticArtAstrup
+        DIAGNOSTICBLOOD(state) : { non-fluent, bool, default = false };  // DiagnosticBlood
+        DIAGNOSTICECG(state) : { non-fluent, bool, default = false };  // DiagnosticECG
+        DIAGNOSTICIC(state) : { non-fluent, bool, default = false };  // DiagnosticIC
+        DIAGNOSTICLACTICACID(state) : { non-fluent, bool, default = false };  // DiagnosticLacticAcid
+        DIAGNOSTICLIQUOR(state) : { non-fluent, bool, default = false };  // DiagnosticLiquor
+        DIAGNOSTICOTHER(state) : { non-fluent, bool, default = false };  // DiagnosticOther
+        DIAGNOSTICSPUTUM(state) : { non-fluent, bool, default = false };  // DiagnosticSputum
+        DIAGNOSTICURINARYCULTURE(state) : { non-fluent, bool, default = false };  // DiagnosticUrinaryCulture
+        DIAGNOSTICURINARYSEDIMENT(state) : { non-fluent, bool, default = false };  // DiagnosticUrinarySediment
+        DIAGNOSTICXTHORAX(state) : { non-fluent, bool, default = false };  // DiagnosticXthorax
+        DISFUNCORG(state) : { non-fluent, bool, default = false };  // DisfuncOrg
+        HYPOTENSIE(state) : { non-fluent, bool, default = false };  // Hypotensie
+        HYPOXIE(state) : { non-fluent, bool, default = false };  // Hypoxie
+        INFECTIONSUSPECTED(state) : { non-fluent, bool, default = false };  // InfectionSuspected
+        INFUSION(state) : { non-fluent, bool, default = false };  // Infusion
+        OLIGURIE(state) : { non-fluent, bool, default = false };  // Oligurie
+        SIRSCRITHEARTRATE(state) : { non-fluent, bool, default = false };  // SIRSCritHeartRate
+        SIRSCRITLEUCOS(state) : { non-fluent, bool, default = false };  // SIRSCritLeucos
+        SIRSCRITTACHYPNEA(state) : { non-fluent, bool, default = false };  // SIRSCritTachypnea
+        SIRSCRITTEMPERATURE(state) : { non-fluent, bool, default = false };  // SIRSCritTemperature
+        SIRSCRITERIA2ORMORE(state) : { non-fluent, bool, default = false };  // SIRSCriteria2OrMore
+        ORG_GROUP(state) : { non-fluent, org_group_t, default = @org_group_na };  // org:group
+        DIAGNOSE(state) : { non-fluent, real, default = 0.0 };  // Diagnose
+        AGE(state) : { non-fluent, real, default = 0.0 };  // Age
+        CRP(state) : { non-fluent, real, default = 0.0 };  // CRP
+        LACTICACID(state) : { non-fluent, real, default = 0.0 };  // LacticAcid
+        LEUCOCYTES(state) : { non-fluent, real, default = 0.0 };  // Leucocytes
+        REMAINING_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // remaining_time_minutes
+        EXECUTION_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // execution_time_minutes
+
+        // ---- dynamics ----
+        cur : { state-fluent, state, default = @s0 };
+        do(activity) : { action-fluent, bool, default = false };
+    };
+
+    cpfs {
+        // observed (cur, action): empirical distribution P;
+        // no action / action never observed from cur: self-loop.
+        cur' = Discrete_{?s2 : state}(
+                   (sum_{?a : activity}[ do(?a) * P(cur, ?a, ?s2) ])
+                 + (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+                   * (if (?s2 == cur) then 1.0 else 0.0)
+               );
+    };
+
+    // paid only on transitions that leave a non-terminal state:
+    // terminal states are absorbing and give 0 afterwards.
+    reward = if (~TERMINAL(cur)) then (
+              TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)
+            - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+            - 0.0001 * REMAINING_TIME_MINUTES(cur')
+        ) else 0.0;
+
+    // only actions observed in the log from the current state are allowed
+    // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).
+    // pyRDDLGym checks it with enforce_action_constraints=True; JaxPlan only
+    // reports violations, so the penalty above is what drives its optimisation.
+    action-preconditions {
+        forall_{?a : activity}[ do(?a) => VALID(cur, ?a) ];
+    };
+
+    termination {
+        TERMINAL(cur);
+    };
+}
