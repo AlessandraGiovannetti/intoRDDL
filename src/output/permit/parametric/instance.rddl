@@ -2,6 +2,9 @@ non-fluents mdp_process_domain_nf {
     domain = mdp_process_domain;
 
     non-fluents {
+        // ---- remaining-time thresholds (fixed values for dataset 'permit') ----
+        RT_LOW_MAX = 36035.9979;
+        RT_MEDIUM_MAX = 115438.9738;
         // ---- transition probabilities P(s, a, s') ----
         P(@s0, @a_Permit_SAVED_by_EMPLOYEE, @s255) = 1.0;
         P(@s0, @a_Permit_SUBMITTED_by_EMPLOYEE, @s1) = 1.0;
@@ -9961,6 +9964,6 @@ instance mdp_process_inst {
     };
 
     max-nondef-actions = 1;
-    horizon = 40;
+    horizon = 12;
     discount = 1.0;
 }

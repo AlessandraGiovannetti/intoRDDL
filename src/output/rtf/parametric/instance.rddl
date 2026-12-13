@@ -2,6 +2,9 @@ non-fluents mdp_process_domain_nf {
     domain = mdp_process_domain;
 
     non-fluents {
+        // ---- remaining-time thresholds (fixed values for dataset 'rtf') ----
+        RT_LOW_MAX = 495816.6944;
+        RT_MEDIUM_MAX = 706302.8526;
         // ---- transition probabilities P(s, a, s') ----
         P(@s0, @a_Create_Fine, @s1) = 1.0;
         P(@s1, @a_Insert_Date_Appeal_to_Prefecture, @s64) = 1.0;
@@ -123,7 +126,7 @@ non-fluents mdp_process_domain_nf {
         P(@s23, @a_Send_Fine, @s2) = 0.23160140179795824;
         P(@s23, @a_Send_Fine, @s49) = 0.6935852506475698;
         P(@s23, @a_Send_Fine, @s78) = 0.07473716288282792;
-        P(@s23, @a_Send_Fine, @s81) = 7.618467164406522e-05;
+        P(@s23, @a_Send_Fine, @s81) = 0.00007618467164406522;
         P(@s24, @a_Insert_Fine_Notification, @s50) = 1.0;
         P(@s24, @a_Payment, @s24) = 1.0;
         P(@s24, @a_Send_Fine, @s2) = 0.07831325301204821;
@@ -245,7 +248,7 @@ non-fluents mdp_process_domain_nf {
         P(@s54, @a_Receive_Result_Appeal_from_Prefecture, @s90) = 1.0;
         P(@s54, @a_Send_for_Credit_Collection, @s43) = 1.0;
         P(@s54, @a_archive_application, @s44) = 1.0;
-        P(@s55, @a_Add_penalty, @s4) = 7.99616184231569e-05;
+        P(@s55, @a_Add_penalty, @s4) = 0.0000799616184231569;
         P(@s55, @a_Add_penalty, @s16) = 0.02662721893491121;
         P(@s55, @a_Add_penalty, @s42) = 0.0017591556053094004;
         P(@s55, @a_Add_penalty, @s51) = 0.003598272829042001;
@@ -2127,6 +2130,6 @@ instance mdp_process_inst {
     };
 
     max-nondef-actions = 1;
-    horizon = 40;
+    horizon = 4;
     discount = 1.0;
 }

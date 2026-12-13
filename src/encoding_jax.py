@@ -37,10 +37,17 @@ Dynamics:
 
 Reward (computed on the transition cur -> cur'):
     if (~TERMINAL(cur)) then
-          TERMINAL_BONUS * TERMINAL(cur')
-        + sum_i W_i * ATTR_i(cur')                (from --reward-attr)
+          TERMINAL_BONUS * 100 * TERMINAL(cur')
         - INVALID_PENALTY * [no action, or action not observed from cur]
+        + RT_REWARD_LOW / MEDIUM / HIGH according to the class of
+          REMAINING_TIME_MINUTES(cur') w.r.t. RT_LOW_MAX and RT_MEDIUM_MAX
+        - STEP_COST
+        + sum_i W_i * ATTR_i(cur')                (from --reward-attr)
     else 0
+  RT_LOW_MAX / RT_MEDIUM_MAX are written in the instance: fixed per dataset
+  (RT_THRESHOLDS, dataset from --dataset or guessed from --indir), otherwise
+  the 1/3 and 2/3 quantiles of the non-terminal states; --rt-low/--rt-medium
+  override them.
 
 Action preconditions (disable with --no-preconditions):
     forall_{?a : activity}[ do(?a) => VALID(cur, ?a) ]
@@ -67,7 +74,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from encoding_init import choose_init_state  # noqa: E402
 
 TRI_VALUES = {'True', 'False', 'missing', 'true', 'false'}
-RESERVED = {'P', 'VALID', 'TERMINAL', 'TERMINAL_BONUS', 'INVALID_PENALTY', 'cur', 'do'}
+RESERVED = {'P', 'VALID', 'TERMINAL', 'TERMINAL_BONUS', 'INVALID_PENALTY', 'cur', 'do',
+            'RT_LOW_MAX', 'RT_MEDIUM_MAX', 'RT_REWARD_LOW', 'RT_REWARD_MEDIUM',
+            'RT_REWARD_HIGH', 'STEP_COST'}
+
+# Remaining-time class thresholds (minutes) per dataset: (RT_LOW_MAX, RT_MEDIUM_MAX).
+# Datasets not listed here (e.g. intDecl) fall back to the 1/3 and 2/3 quantiles
+# of the remaining time of the non-terminal states; --rt-low/--rt-medium override both.
+RT_THRESHOLDS = {
+    'permit': (36035.9979, 115438.9738),
+    'sepsis': (43061.0488, 60025.6882),
+    'rtf':    (495816.6944, 706302.8526),
+    'bpi12':  (1708.1251, 25533.2053),
+}
+DATASET_ALIASES = {'road': 'rtf', 'traffic': 'rtf', 'bpic2012': 'bpi12', 'bpic12': 'bpi12',
+                   'intdecl': 'intDecl', 'permit': 'permit', 'sepsis': 'sepsis',
+                   'rtf': 'rtf', 'bpi12': 'bpi12'}
+
+
+def guess_dataset(path):
+    """Dataset name from a path such as src/output/sepsis -> 'sepsis'."""
+    parts = [p.lower() for p in re.split(r'[\\/]+', os.path.abspath(path))]
+    for p in reversed(parts):
+        for key, name in DATASET_ALIASES.items():
+            if key in p:
+                return name
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -99,7 +131,8 @@ def fmt_real(x) -> str:
     x = float(x)
     if not np.isfinite(x):
         raise ValueError(f"valore non finito: {x}")
-    return repr(x) if not x.is_integer() else f"{x:.1f}"  # x is a Python float here
+    # positional notation: the RDDL parser does not accept exponents such as 1e-05
+    return np.format_float_positional(x, unique=True, trim="0")
 
 
 def to_bool(v) -> bool:
@@ -169,7 +202,8 @@ def attr_default(a):
 # --------------------------------------------------------------------------
 
 def build_domain(domain_name, n_states, activities, attrs, reward_terms,
-                 terminal_bonus, invalid_penalty, preconditions=True):
+                 terminal_bonus, invalid_penalty, rt_pvar, rt_rewards, step_cost,
+                 preconditions=True):
     st_lits = ", ".join(f"@s{k}" for k in range(n_states))
     act_lits = ", ".join(f"@{lit}" for lit in activities.values())
 
@@ -190,6 +224,21 @@ def build_domain(domain_name, n_states, activities, attrs, reward_terms,
           "        TERMINAL(state)           : { non-fluent, bool, default = false };",
           f"        TERMINAL_BONUS            : {{ non-fluent, real, default = {fmt_real(terminal_bonus)} }};",
           f"        INVALID_PENALTY           : {{ non-fluent, real, default = {fmt_real(invalid_penalty)} }};",
+          "",
+          "        // ---- remaining-time reward, paid at EVERY step (also no-op) ----",
+          "        // class of the remaining time of the reached state cur':",
+          f"        //   low    : {rt_pvar} <= RT_LOW_MAX",
+          f"        //   medium : RT_LOW_MAX < {rt_pvar} <= RT_MEDIUM_MAX",
+          f"        //   high   : {rt_pvar} > RT_MEDIUM_MAX",
+          "        // thresholds are set in the instance",
+          "        RT_LOW_MAX                : { non-fluent, real, default = 0.0 };",
+          "        RT_MEDIUM_MAX             : { non-fluent, real, default = 0.0 };",
+          f"        RT_REWARD_LOW             : {{ non-fluent, real, default = {fmt_real(rt_rewards[0])} }};",
+          f"        RT_REWARD_MEDIUM          : {{ non-fluent, real, default = {fmt_real(rt_rewards[1])} }};",
+          f"        RT_REWARD_HIGH            : {{ non-fluent, real, default = {fmt_real(rt_rewards[2])} }};",
+          "        // fixed cost per step. MUST be > RT_REWARD_LOW, so that every step has a",
+          "        // negative reward: looping never pays and closing the case is always better.",
+          f"        STEP_COST                 : {{ non-fluent, real, default = {fmt_real(step_cost)} }};",
           "",
           "        // ---- state attributes: lookup tables indexed by the abstract state ----"]
     for a in attrs:
@@ -215,17 +264,20 @@ def build_domain(domain_name, n_states, activities, attrs, reward_terms,
           "               );",
           "    };", ""]
 
-    terms = ["TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)",
-             "INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])"]
-    body = [f"              {terms[0]}", f"            - {terms[1]}"]
+    body = ["                TERMINAL_BONUS * (if (TERMINAL(cur')) then 100.0 else 0.0)",
+            "                - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])",
+            f"                + (if ({rt_pvar}(cur') <= RT_LOW_MAX) then RT_REWARD_LOW",
+            f"                else if ({rt_pvar}(cur') <= RT_MEDIUM_MAX) then RT_REWARD_MEDIUM",
+            "                else RT_REWARD_HIGH)",
+            "                - STEP_COST"]
     for pvar, w in reward_terms:
         sign = '+' if w >= 0 else '-'
-        body.append(f"            {sign} {fmt_real(abs(w))} * {pvar}(cur')")
+        body.append(f"                {sign} {fmt_real(abs(w))} * {pvar}(cur')")
     L += ["    // paid only on transitions that leave a non-terminal state:",
           "    // terminal states are absorbing and give 0 afterwards.",
           "    reward = if (~TERMINAL(cur)) then (",
           "\n".join(body),
-          "        ) else 0.0;", ""]
+          "            ) else 0.0;", ""]
     if preconditions:
         L += ["    // only actions observed in the log from the current state are allowed",
               "    // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).",
@@ -246,9 +298,13 @@ def build_domain(domain_name, n_states, activities, attrs, reward_terms,
 # --------------------------------------------------------------------------
 
 def build_instance(domain_name, instance_name, trans_df, states_df, activities,
-                   attrs, terminal_idx, init_idx, horizon, discount):
+                   attrs, terminal_idx, init_idx, horizon, discount, rt_thr, rt_note):
     nf = f"{domain_name}_nf"
     L = [f"non-fluents {nf} {{", f"    domain = {domain_name};", "", "    non-fluents {"]
+
+    L.append(f"        // ---- remaining-time thresholds ({rt_note}) ----")
+    L.append(f"        RT_LOW_MAX = {rt_thr[0]:.4f};")
+    L.append(f"        RT_MEDIUM_MAX = {rt_thr[1]:.4f};")
 
     L.append("        // ---- transition probabilities P(s, a, s') ----")
     valid = set()
@@ -300,7 +356,7 @@ def main():
     ap.add_argument('--states', default='mdp_states_described.csv')
     ap.add_argument('--transitions', default='mdp_transitions.csv')
     ap.add_argument('--indir', default='./src/output')
-    ap.add_argument('--outdir', default=None, help="default: <indir>/jax")
+    ap.add_argument('--outdir', default=None, help="default: <indir>/parametric")
     ap.add_argument('--domain-name', default='mdp_process_domain')
     ap.add_argument('--instance-name', default='mdp_process_inst')
     ap.add_argument('--id-col', default='state')
@@ -323,11 +379,20 @@ def main():
                          "e.g. --reward-attr remaining_time_minutes:-0.0001")
     ap.add_argument('--exclude-attrs', nargs='*', default=[],
                     help="columns of the states CSV not to export as attributes")
+    ap.add_argument('--dataset', default=None,
+                    help=f"dataset for the RT thresholds ({', '.join(RT_THRESHOLDS)}, intDecl); "
+                         "default: guessed from --indir")
+    ap.add_argument('--rt-col', default='remaining_time_minutes')
+    ap.add_argument('--rt-low', type=float, default=None, help="overrides RT_LOW_MAX")
+    ap.add_argument('--rt-medium', type=float, default=None, help="overrides RT_MEDIUM_MAX")
+    ap.add_argument('--rt-rewards', type=float, nargs=3, default=[10.0, 5.0, -5.0],
+                    metavar=('LOW', 'MEDIUM', 'HIGH'))
+    ap.add_argument('--step-cost', type=float, default=11.0)
     args = ap.parse_args()
 
     states_path = os.path.join(args.indir, args.states)
     trans_path = os.path.join(args.indir, args.transitions)
-    outdir = args.outdir or os.path.join(args.indir, 'jax')
+    outdir = args.outdir or os.path.join(args.indir, 'parametric')
 
     states_df = pd.read_csv(states_path).sort_values(args.id_col).reset_index(drop=True)
     trans_df = pd.read_csv(trans_path)
@@ -370,12 +435,41 @@ def main():
             if args.last_action_col in states_df.columns else []
         init_idx = int(starts[0]) if starts else 0
 
+    # ---- remaining-time reward ----
+    if args.rt_col not in by_col or by_col[args.rt_col]['kind'] == 'enum':
+        raise ValueError(f"Colonna '{args.rt_col}' (numerica) assente dagli stati: "
+                         f"serve per la reward sul remaining time.")
+    rt_pvar = by_col[args.rt_col]['pvar']
+    if args.step_cost <= args.rt_rewards[0]:
+        print(f"ATTENZIONE: STEP_COST ({args.step_cost}) <= RT_REWARD_LOW ({args.rt_rewards[0]}): "
+              f"alcuni passi hanno reward positiva e i loop possono convenire.")
+
+    dataset = args.dataset or guess_dataset(args.indir)
+    dataset = DATASET_ALIASES.get(dataset.lower(), dataset) if dataset else None
+    non_term = states_df.loc[~states_df.index.isin(terminal_idx), args.rt_col].dropna()
+    if dataset in RT_THRESHOLDS:
+        rt_thr = list(RT_THRESHOLDS[dataset])
+        rt_note = f"fixed values for dataset '{dataset}'"
+    else:
+        rt_thr = [float(non_term.quantile(1 / 3)), float(non_term.quantile(2 / 3))]
+        rt_note = (f"quantiles 0.333 / 0.667 of the remaining time of "
+                   f"{len(non_term)} non-terminal states")
+    if args.rt_low is not None:
+        rt_thr[0] = args.rt_low
+    if args.rt_medium is not None:
+        rt_thr[1] = args.rt_medium
+    if args.rt_low is not None or args.rt_medium is not None:
+        rt_note += ", overridden from command line"
+    if rt_thr[0] > rt_thr[1]:
+        raise ValueError(f"RT_LOW_MAX ({rt_thr[0]}) > RT_MEDIUM_MAX ({rt_thr[1]}).")
+
     domain_txt = build_domain(args.domain_name, n_states, activities, attrs, reward_terms,
                               args.terminal_bonus, args.invalid_penalty,
+                              rt_pvar, args.rt_rewards, args.step_cost,
                               preconditions=not args.no_preconditions)
     instance_txt = build_instance(args.domain_name, args.instance_name, trans_df, states_df,
                                   activities, attrs, terminal_idx, init_idx,
-                                  args.horizon, args.discount)
+                                  args.horizon, args.discount, rt_thr, rt_note)
 
     os.makedirs(outdir, exist_ok=True)
     dpath, ipath = os.path.join(outdir, 'domain.rddl'), os.path.join(outdir, 'instance.rddl')
@@ -392,6 +486,10 @@ def main():
     print(f"Stati: {n_states}  Azioni: {len(activities)}  Transizioni: {len(trans_df)}  "
           f"Attributi: {len(attrs)} {dict(kinds)}")
     print(f"Init-state: s{init_idx}   Stati terminali: {sorted(terminal_idx)}")
+    n_low = int((non_term <= rt_thr[0]).sum())
+    n_med = int(((non_term > rt_thr[0]) & (non_term <= rt_thr[1])).sum())
+    print(f"RT thresholds ({rt_note}): low <= {rt_thr[0]:.4f} < medium <= {rt_thr[1]:.4f} < high  "
+          f"| stati non terminali low/medium/high: {n_low}/{n_med}/{len(non_term) - n_low - n_med}")
 
 
 if __name__ == '__main__':

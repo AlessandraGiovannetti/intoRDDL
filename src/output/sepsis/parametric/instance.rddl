@@ -2,6 +2,9 @@ non-fluents mdp_process_domain_nf {
     domain = mdp_process_domain;
 
     non-fluents {
+        // ---- remaining-time thresholds (fixed values for dataset 'sepsis') ----
+        RT_LOW_MAX = 43061.0488;
+        RT_MEDIUM_MAX = 60025.6882;
         // ---- transition probabilities P(s, a, s') ----
         P(@s0, @a_ER_Registration, @s1) = 1.0;
         P(@s1, @a_CRP, @s41) = 1.0;
@@ -6354,6 +6357,6 @@ instance mdp_process_inst {
     };
 
     max-nondef-actions = 1;
-    horizon = 40;
+    horizon = 14;
     discount = 1.0;
 }

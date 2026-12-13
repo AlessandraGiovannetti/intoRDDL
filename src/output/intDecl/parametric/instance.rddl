@@ -2,6 +2,9 @@ non-fluents mdp_process_domain_nf {
     domain = mdp_process_domain;
 
     non-fluents {
+        // ---- remaining-time thresholds (quantiles 0.333 / 0.667 of the remaining time of 297 non-terminal states) ----
+        RT_LOW_MAX = 33793.5635;
+        RT_MEDIUM_MAX = 99508.8460;
         // ---- transition probabilities P(s, a, s') ----
         P(@s0, @a_Permit_SUBMITTED_by_EMPLOYEE, @s1) = 1.0;
         P(@s0, @a_Start_trip, @s4) = 1.0;
@@ -6811,6 +6814,6 @@ instance mdp_process_inst {
     };
 
     max-nondef-actions = 1;
-    horizon = 40;
+    horizon = 11;
     discount = 1.0;
 }

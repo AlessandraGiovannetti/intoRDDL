@@ -1,0 +1,10 @@
+outcome, original (% log), recommended (% JaxPlan)
+O_ACCEPTED, 39.6, 79.2
+O_DECLINED, 22.6, 0.0
+O_CANCELLED, 62.3, 5.7
+A_DECLINED/A_CANCELLED, 52.8, 0.0
+High case duration, 100.0, 0.0
+Low case duration, 0.0, 96.2
+High remaining-time steps, 9.9, 4.1
+Low remaining-time steps, 19.4, 44.6
+Completed with H, 100.0, 96.2

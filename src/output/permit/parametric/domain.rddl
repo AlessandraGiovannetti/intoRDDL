@@ -23,6 +23,21 @@ domain mdp_process_domain {
         TERMINAL_BONUS            : { non-fluent, real, default = 10.0 };
         INVALID_PENALTY           : { non-fluent, real, default = 1.0 };
 
+        // ---- remaining-time reward, paid at EVERY step (also no-op) ----
+        // class of the remaining time of the reached state cur':
+        //   low    : REMAINING_TIME_MINUTES <= RT_LOW_MAX
+        //   medium : RT_LOW_MAX < REMAINING_TIME_MINUTES <= RT_MEDIUM_MAX
+        //   high   : REMAINING_TIME_MINUTES > RT_MEDIUM_MAX
+        // thresholds are set in the instance
+        RT_LOW_MAX                : { non-fluent, real, default = 0.0 };
+        RT_MEDIUM_MAX             : { non-fluent, real, default = 0.0 };
+        RT_REWARD_LOW             : { non-fluent, real, default = 10.0 };
+        RT_REWARD_MEDIUM          : { non-fluent, real, default = 5.0 };
+        RT_REWARD_HIGH            : { non-fluent, real, default = -5.0 };
+        // fixed cost per step. MUST be > RT_REWARD_LOW, so that every step has a
+        // negative reward: looping never pays and closing the case is always better.
+        STEP_COST                 : { non-fluent, real, default = 11.0 };
+
         // ---- state attributes: lookup tables indexed by the abstract state ----
         LAST_ACTION_NAME(state) : { non-fluent, last_action_name_t, default = @last_action_name_Declaration_APPROVED_by_ADMINISTRATION };  // last_action_name
         ORGANIZATIONALENTITY(state) : { non-fluent, organizationalentity_t, default = @organizationalentity_organizational_unit_65454 };  // OrganizationalEntity
@@ -61,10 +76,13 @@ domain mdp_process_domain {
     // paid only on transitions that leave a non-terminal state:
     // terminal states are absorbing and give 0 afterwards.
     reward = if (~TERMINAL(cur)) then (
-              TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)
-            - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
-            - 0.0001 * REMAINING_TIME_MINUTES(cur')
-        ) else 0.0;
+                TERMINAL_BONUS * (if (TERMINAL(cur')) then 100.0 else 0.0)
+                - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+                + (if (REMAINING_TIME_MINUTES(cur') <= RT_LOW_MAX) then RT_REWARD_LOW
+                else if (REMAINING_TIME_MINUTES(cur') <= RT_MEDIUM_MAX) then RT_REWARD_MEDIUM
+                else RT_REWARD_HIGH)
+                - STEP_COST
+            ) else 0.0;
 
     // only actions observed in the log from the current state are allowed
     // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).

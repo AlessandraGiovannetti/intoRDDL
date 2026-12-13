@@ -2,6 +2,9 @@ non-fluents mdp_process_domain_nf {
     domain = mdp_process_domain;
 
     non-fluents {
+        // ---- remaining-time thresholds (fixed values for dataset 'bpi12') ----
+        RT_LOW_MAX = 1708.1251;
+        RT_MEDIUM_MAX = 25533.2053;
         // ---- transition probabilities P(s, a, s') ----
         P(@s0, @a_A_SUBMITTED, @s1) = 1.0;
         P(@s1, @a_A_PARTLYSUBMITTED, @s2) = 1.0;
@@ -3302,10 +3305,10 @@ instance mdp_process_inst {
     non-fluents = mdp_process_domain_nf;
 
     init-state {
-        cur = @s36;
+        cur = @s0;
     };
 
     max-nondef-actions = 1;
-    horizon = 40;
+    horizon = 20;
     discount = 1.0;
 }
