@@ -130,8 +130,9 @@ def step_encoding_jax(args, mdp_dir, legacy, enc_dir):
         "--indir", mdp_dir,
         "--outdir", enc_dir,
         "--dataset", short_name(args.dataset),
-        "--horizon", args.horizon,
     ]
+    if args.horizon is not None:
+        cmd += ["--horizon", args.horizon]
     if args.init_state is not None:
         cmd += ["--init-state", args.init_state]
     cmd += args.encoding_jax_args
@@ -167,6 +168,8 @@ def step_encoding(args, mdp_dir, legacy, enc_dir):
         "--include-attributes",
         "--outdir", enc_dir,
     ]
+    if args.horizon is not None:
+        cmd += ["--horizon", args.horizon]
     # Senza --init-state encoding_init.py chiede lo stato iniziale con input():
     # in quel caso il container va lanciato con 'docker run -it'
     if args.init_state is not None:
@@ -228,8 +231,9 @@ def main():
                    help="primo argomento di prost.sh (default: 1)")
     p.add_argument("--prost-config", default="[PROST -s 1 -se [IPC2014]]",
                    help="secondo argomento di prost.sh")
-    p.add_argument("--horizon", type=int, default=40,
-                   help="orizzonte dell'istanza (solo --encoding jax)")
+    p.add_argument("--horizon", type=int, default=None,
+                   help="orizzonte dell'istanza (default: quello dell'encoding scelto, "
+                        "20 per prost e 40 per jax)")
     p.add_argument("--encoding-jax-args", nargs=argparse.REMAINDER, default=[],
                    help="opzioni extra passate a encoding_jax.py, da mettere in fondo "
                         "(es. --encoding-jax-args --step-cost 12 --rt-rewards 10 5 -5)")
@@ -255,7 +259,7 @@ def main():
               "per stato astratto): la compilazione può essere molto lenta.")
     args.k = str(args.k)
     args.quantiles = str(args.quantiles)
-    args.horizon = str(args.horizon)
+    args.horizon = None if args.horizon is None else str(args.horizon)
 
     base = Path(args.outdir) / short_name(args.dataset)
     mdp_dir = base / "mdp"

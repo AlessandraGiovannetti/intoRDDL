@@ -79,7 +79,7 @@ docker build -t prost-base -f Dockerfile.prost .
 ### 3. Build the project image
 
 ```bash
-docker build -t intordd .
+docker build -t intorddl .
 ```
 
 The project image extends `prost-base`, installs the Python dependencies and copies the code. It overrides PROST's default entrypoint with `python main.py`.
@@ -91,19 +91,19 @@ Run the whole pipeline on one dataset, mounting a local `output` folder to retri
 **PowerShell**
 
 ```powershell
-docker run --rm -it -v "${PWD}/output:/app/output" intordd --dataset <dataset>
+docker run --rm -it -v "${PWD}/output:/app/output" intorddl --dataset <dataset>
 ```
 
 **Bash**
 
 ```bash
-docker run --rm -it -v "$(pwd)/output:/app/output" intordd --dataset <dataset>
+docker run --rm -it -v "$(pwd)/output:/app/output" intorddl --dataset <dataset>
 ```
 
 The `-it` flags are needed because the encoding step asks which initial state to start from. To skip the question (and drop `-it`), pass the state directly with `--init-state`:
 
 ```bash
-docker run --rm -v "$(pwd)/output:/app/output" intordd --dataset <dataset> --init-state <state>
+docker run --rm -v "$(pwd)/output:/app/output" intorddl --dataset <dataset> --init-state <state>
 ```
 
 You can also run only some of the steps, instead of the entire pipeline, by adding the `--skip-discovery`, `--skip-discretize` and `--skip-encoding` options (see below). Skipped steps reuse the files already present in the output folder.
@@ -115,7 +115,7 @@ You can also run only some of the steps, instead of the entire pipeline, by addi
 | `--dataset`             | (required)                     | One of the supported datasets listed above                         |
 | `--encoding`            | `prost`                        | `prost`: `encoding_init.py` (discretized, boolean states); `jax`: `encoding_jax.py` (tabular, no discretization) |
 | `--planner`             | same as `--encoding`           | `prost` or `jax` (JaxPlan). `--encoding jax --planner prost` is not supported |
-| `--horizon`             | `40`                           | Horizon of the instance (`--encoding jax` only)                    |
+| `--horizon`             | `20` (prost), `40` (jax)       | Horizon of the RDDL instance                                       |
 | `--encoding-jax-args`   | (none)                         | Extra options for `encoding_jax.py`, must come last (e.g. `--encoding-jax-args --step-cost 12`) |
 | `--jax-config`          | `default`                      | JaxPlan config: `default` (`configs/jaxplan.cfg`), `fast` (`configs/jaxplan_fast.cfg`) or a `.cfg` path |
 | `--jax-python`          | `$JAXPLAN_PYTHON`              | Python interpreter with pyRDDLGym-jax (set in the image to `/opt/jaxplan/bin/python`) |
@@ -135,7 +135,7 @@ You can also run only some of the steps, instead of the entire pipeline, by addi
 Example: re-run only PROST with a different configuration on an already generated MDP.
 
 ```powershell
-docker run --rm -v "${PWD}/output:/app/output" intordd `
+docker run --rm -v "${PWD}/output:/app/output" intorddl `
   --dataset sepsis_preprocessed --skip-discovery --skip-discretize --skip-encoding `
   --prost-config "[PROST -s 1 -se [IPC2014]]"
 ```
@@ -156,7 +156,7 @@ output/sepsis/
 Example: tabular encoding solved with JaxPlan.
 
 ```bash
-docker run --rm -v "$(pwd)/output:/app/output" intordd \
+docker run --rm -v "$(pwd)/output:/app/output" intorddl \
   --dataset bpi12_preprocessed --encoding jax --init-state 0 --jax-config fast
 ```
 
