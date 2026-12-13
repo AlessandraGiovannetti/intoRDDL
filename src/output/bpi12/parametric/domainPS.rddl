@@ -1,0 +1,96 @@
+domain mdp_process_domain {
+
+    requirements = { reward-deterministic };
+
+    types {
+        state : { @s0, @s1, @s2, @s3, @s4, @s5, @s6, @s7, @s8, @s9, @s10, @s11, @s12, @s13, @s14, @s15, @s16, @s17, @s18, @s19, @s20, @s21, @s22, @s23, @s24, @s25, @s26, @s27, @s28, @s29, @s30, @s31, @s32, @s33, @s34, @s35, @s36, @s37, @s38, @s39, @s40, @s41, @s42, @s43, @s44, @s45, @s46, @s47, @s48, @s49, @s50, @s51, @s52, @s53, @s54, @s55, @s56, @s57, @s58, @s59, @s60, @s61, @s62, @s63, @s64, @s65, @s66, @s67, @s68, @s69, @s70, @s71, @s72, @s73, @s74, @s75, @s76, @s77, @s78, @s79, @s80, @s81, @s82, @s83, @s84, @s85, @s86, @s87, @s88, @s89, @s90, @s91, @s92, @s93, @s94, @s95, @s96, @s97, @s98, @s99, @s100, @s101, @s102, @s103, @s104, @s105, @s106, @s107, @s108, @s109, @s110, @s111, @s112, @s113, @s114, @s115, @s116, @s117, @s118, @s119, @s120, @s121, @s122, @s123, @s124, @s125, @s126, @s127, @s128, @s129, @s130, @s131, @s132, @s133, @s134, @s135, @s136, @s137, @s138, @s139, @s140, @s141, @s142, @s143, @s144, @s145, @s146, @s147, @s148, @s149, @s150, @s151, @s152, @s153, @s154, @s155, @s156, @s157, @s158, @s159, @s160, @s161, @s162, @s163, @s164, @s165, @s166, @s167, @s168, @s169, @s170, @s171, @s172, @s173, @s174, @s175, @s176, @s177, @s178, @s179, @s180, @s181, @s182, @s183, @s184, @s185, @s186 };
+        activity : { @a_A_ACCEPTED, @a_A_ACTIVATED, @a_A_APPROVED, @a_A_CANCELLED, @a_A_DECLINED, @a_A_FINALIZED, @a_A_PARTLYSUBMITTED, @a_A_PREACCEPTED, @a_A_REGISTERED, @a_A_SUBMITTED, @a_O_ACCEPTED, @a_O_CANCELLED, @a_O_CREATED, @a_O_DECLINED, @a_O_SELECTED, @a_O_SENT, @a_O_SENT_BACK, @a_W_Afhandelen_leads, @a_W_Beoordelen_fraude, @a_W_Completeren_aanvraag, @a_W_Nabellen_incomplete_dossiers, @a_W_Nabellen_offertes, @a_W_Valideren_aanvraag, @a_archive_application };
+        last_action_name_t : { @last_action_name_A_ACCEPTED, @last_action_name_A_ACTIVATED, @last_action_name_A_APPROVED, @last_action_name_A_CANCELLED, @last_action_name_A_DECLINED, @last_action_name_A_FINALIZED, @last_action_name_A_PARTLYSUBMITTED, @last_action_name_A_PREACCEPTED, @last_action_name_A_REGISTERED, @last_action_name_A_SUBMITTED, @last_action_name_O_ACCEPTED, @last_action_name_O_CANCELLED, @last_action_name_O_CREATED, @last_action_name_O_DECLINED, @last_action_name_O_SELECTED, @last_action_name_O_SENT, @last_action_name_O_SENT_BACK, @last_action_name_W_Afhandelen_leads, @last_action_name_W_Beoordelen_fraude, @last_action_name_W_Completeren_aanvraag, @last_action_name_W_Nabellen_incomplete_dossiers, @last_action_name_W_Nabellen_offertes, @last_action_name_W_Valideren_aanvraag, @last_action_name_archive_application, @last_action_name_start };
+    };
+
+    pvariables {
+
+        // ---- MDP structure (filled in the instance) ----
+        P(state, activity, state) : { non-fluent, real, default = 0.0 };
+        VALID(state, activity)    : { non-fluent, bool, default = false };
+        TERMINAL(state)           : { non-fluent, bool, default = false };
+        // identity table: SAME(s, s) = true. Used instead of ?s2 == cur, which JaxPlan
+        // relaxes into a soft value (p not summing to 1 -> NaN gradients)
+        SAME(state, state)        : { non-fluent, bool, default = false };
+        TERMINAL_BONUS            : { non-fluent, real, default = 1.0 };
+        INVALID_PENALTY           : { non-fluent, real, default = 5.0 };
+
+        // ---- reward per activity, paid only the FIRST time the activity is executed ----
+        // > 0 encourages the activity, < 0 discourages it; values set in the instance
+        // (O_ACCEPTED rewarded, O_DECLINED / O_CANCELLED penalised).
+        // Paid once (see executed below), otherwise loops through O_ACCEPTED would
+        // accumulate the reward forever.
+        ACTIVITY_REWARD(activity) : { non-fluent, real, default = 0.0 };
+
+        // ---- remaining-time reward, paid at EVERY step on the state reached ----
+        //   low    : REMAINING_TIME_MINUTES(cur') <= RT_LOW_MAX        -> RT_REWARD_LOW
+        //   medium : RT_LOW_MAX < remaining <= RT_MEDIUM_MAX           -> RT_REWARD_MEDIUM
+        //   high   : remaining > RT_MEDIUM_MAX                         -> RT_REWARD_HIGH
+        // thresholds in the instance (python set_rt_thresholds.py bpi12 --mode rt).
+        // STEP_COST MUST be > RT_REWARD_LOW: every step then has a negative net reward
+        // (low -1, medium -6, high -16), so the planner prefers paths through low
+        // remaining time but never loops to collect the class reward.
+        RT_LOW_MAX                : { non-fluent, real, default = 0.0 };
+        RT_MEDIUM_MAX             : { non-fluent, real, default = 0.0 };
+        RT_REWARD_LOW             : { non-fluent, real, default = 10.0 };
+        RT_REWARD_MEDIUM          : { non-fluent, real, default = 5.0 };
+        RT_REWARD_HIGH            : { non-fluent, real, default = -5.0 };
+        STEP_COST                 : { non-fluent, real, default = 11.0 };
+
+        // ---- state attributes: lookup tables indexed by the abstract state ----
+        LAST_ACTION_NAME(state) : { non-fluent, last_action_name_t, default = @last_action_name_A_ACCEPTED };  // last_action_name
+        ORG_RESOURCE(state) : { non-fluent, int, default = 0 };  // org:resource
+        AMOUNT_REQ(state) : { non-fluent, real, default = 0.0 };  // AMOUNT_REQ
+        REMAINING_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // remaining_time_minutes
+        EXECUTION_TIME_MINUTES(state) : { non-fluent, real, default = 0.0 };  // execution_time_minutes
+
+        // ---- dynamics ----
+        cur : { state-fluent, state, default = @s0 };
+        do(activity) : { action-fluent, bool, default = false };
+        executed(activity) : { state-fluent, bool, default = false };  // activity already done in this case
+    };
+
+    cpfs {
+        // observed (cur, action): empirical distribution P;
+        // no action / action never observed from cur: self-loop.
+        cur' = Discrete_{?s2 : state}(
+                   (sum_{?a : activity}[ do(?a) * P(cur, ?a, ?s2) ])
+                 + (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+                   * (if (SAME(cur, ?s2)) then 1.0 else 0.0)
+               );
+        executed'(?a) = executed(?a) | (do(?a) ^ VALID(cur, ?a));
+    };
+
+    // paid only on transitions that leave a non-terminal state:
+    // terminal states are absorbing and give 0 afterwards.
+reward = if (~TERMINAL(cur)) then (
+              // bonus only for cases that end AFTER O_ACCEPTED: ending by a cancellation
+              // or a decline gets nothing (executed() is the memory before this step)
+              //TERMINAL_BONUS * (if (TERMINAL(cur') ^ executed(@a_O_ACCEPTED)) then 100.0 else 0.0)
+            TERMINAL_BONUS * 100.0 * do(@a_archive_application) * VALID(cur, @a_archive_application) * executed(@a_O_ACCEPTED)
+            - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
+            // the sum is in parentheses: otherwise the parser puts the terms below inside it
+            + (sum_{?a : activity}[ do(?a) * VALID(cur, ?a) * (~executed(?a)) * ACTIVITY_REWARD(?a) ])
+            + (if (REMAINING_TIME_MINUTES(cur') <= RT_LOW_MAX) then RT_REWARD_LOW
+               else if (REMAINING_TIME_MINUTES(cur') <= RT_MEDIUM_MAX) then RT_REWARD_MEDIUM
+               else RT_REWARD_HIGH)
+            - STEP_COST
+            )else 0.0;
+
+    // only actions observed in the log from the current state are allowed
+    // (doing nothing is allowed by this constraint but still pays INVALID_PENALTY).
+    // pyRDDLGym checks it with enforce_action_constraints=True; JaxPlan only
+    // reports violations, so the penalty above is what drives its optimisation.
+    action-preconditions {
+        forall_{?a : activity}[ do(?a) => VALID(cur, ?a) ];
+    };
+
+    termination {
+        TERMINAL(cur);
+    };
+}

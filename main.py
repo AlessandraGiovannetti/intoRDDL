@@ -5,19 +5,34 @@ main.py
 Pipeline completa, pensata per girare dentro il container Docker:
 
     1. src/mdp_discovery.py -> mdp_transitions.csv + mdp_states_described.csv
-    2. src/discretize.py    -> mdp_states_discretized.csv
-    3. src/encoding_init.py -> domain + instance RDDL
-    4. PROST (installato nello stesso container) -> risultati
+    2. src/discretize.py    -> mdp_states_discretized.csv   (solo --encoding prost)
+    3. encoding RDDL:
+         --encoding prost : src/encoding_init.py (stati booleani, attributi discretizzati)
+         --encoding jax   : src/encoding_jax.py  (tabellare, attributi non discretizzati)
+    4. planner:
+         --planner prost  : PROST (installato nello stesso container)
+         --planner jax    : JaxPlan, src/run_jax.py lanciato con --jax-python
+                            (ambiente separato con Python >= 3.12)
+
+Combinazioni: prost+prost, jax+jax, prost+jax (JaxPlan sul dominio booleano:
+funziona ma compila lentamente). jax+prost non e' supportata: PROST non gestisce
+fluent a valori oggetto ne' il blocco termination.
+Se --planner non e' dato, si usa lo stesso valore di --encoding.
 
 Uso:
     python main.py --dataset sepsis_preprocessed
     python main.py --dataset rtf_preprocessed --k 20 --quantiles 4
     python main.py --dataset sepsis_preprocessed --init-state 0
+    python main.py --dataset bpi12_preprocessed --encoding jax --init-state 0
+    python main.py --dataset bpi12_preprocessed --encoding jax --skip-discovery \
+        --jax-python C:/path/pyRDDLGym-jax/venv/Scripts/python.exe
 
 Struttura degli output (tutto sotto ./output/<dataset>/):
-    mdp/       csv prodotti da discovery e discretizzazione
-    encoding/  file RDDL prodotti da encoding_init.py
-    prost/     risultati di PROST (copia di /OUTPUTS)
+    mdp/           csv prodotti da discovery e discretizzazione
+    encoding/      file RDDL prodotti da encoding_init.py
+    encoding_jax/  file RDDL prodotti da encoding_jax.py
+    prost/         risultati di PROST (copia di /OUTPUTS)
+    jaxplan/       risultati di JaxPlan (planner_output.txt, policy.json)
 """
 
 import argparse
@@ -47,6 +62,13 @@ DISCRETIZED_FILE = "mdp_states_discretized.csv"   # discretizzazione
 RDDL_DIR = Path(os.environ.get("RDDL", "/RDDL"))
 PROST_OUT_DIR = Path(os.environ.get("PROST_OUT", "/OUTPUTS"))
 PROST_SH = "/workspace/pyRDDLGym/prost.sh"
+
+# Interprete dell'ambiente con pyRDDLGym-jax (nel container: /opt/jaxplan, vedi Dockerfile)
+JAXPLAN_PYTHON = os.environ.get("JAXPLAN_PYTHON", sys.executable)
+JAX_CONFIGS = {
+    "default": ROOT / "configs" / "jaxplan.cfg",
+    "fast": ROOT / "configs" / "jaxplan_fast.cfg",
+}
 
 
 def short_name(dataset):
@@ -98,8 +120,46 @@ def step_discretize(args, mdp_dir, legacy):
     ])
 
 
+def step_encoding_jax(args, mdp_dir, legacy, enc_dir):
+    print("\n=== 3/4  Encoding RDDL (jax, tabellare) ===")
+    # encoding_jax.py fa os.path.join(indir, file): con path assoluti indir viene ignorato
+    cmd = [
+        sys.executable, "src/encoding_jax.py",
+        "--states", find_file(DESCRIBED_FILE, mdp_dir, legacy).resolve(),
+        "--transitions", find_file(TRANSITIONS_FILE, mdp_dir, legacy).resolve(),
+        "--indir", mdp_dir,
+        "--outdir", enc_dir,
+        "--dataset", short_name(args.dataset),
+        "--horizon", args.horizon,
+    ]
+    if args.init_state is not None:
+        cmd += ["--init-state", args.init_state]
+    cmd += args.encoding_jax_args
+    run(cmd)
+
+
+def step_jaxplan(args, enc_dir, legacy, jax_res_dir):
+    print("\n=== 4/4  JaxPlan ===")
+    domain, instance = enc_dir / "domain.rddl", enc_dir / "instance.rddl"
+    if not (domain.is_file() and instance.is_file()):
+        if args.encoding == "jax":
+            legacy = legacy / "jax"
+        domain, instance = legacy / "domain.rddl", legacy / "instance.rddl"
+    if not (domain.is_file() and instance.is_file()):
+        sys.exit(f"[ERRORE] domain.rddl/instance.rddl non trovati in {enc_dir} né in {legacy}")
+    config = JAX_CONFIGS.get(args.jax_config, Path(args.jax_config))
+    if not Path(config).is_file():
+        sys.exit(f"[ERRORE] config JaxPlan non trovata: {config}")
+    cmd = [args.jax_python, "src/run_jax.py",
+           "--domain", domain, "--instance", instance,
+           "--config", config, "--outdir", jax_res_dir]
+    if args.seed is not None:
+        cmd += ["--seed", args.seed]
+    run(cmd)
+
+
 def step_encoding(args, mdp_dir, legacy, enc_dir):
-    print("\n=== 3/4  Encoding RDDL ===")
+    print("\n=== 3/4  Encoding RDDL (prost) ===")
     cmd = [
         sys.executable, "src/encoding_init.py",
         "--states", find_file(DISCRETIZED_FILE, mdp_dir, legacy),
@@ -144,8 +204,13 @@ def step_prost(args, enc_dir, legacy, prost_res_dir):
 
 def main():
     p = argparse.ArgumentParser(
-        description="MDP discovery -> discretizzazione -> RDDL encoding -> PROST")
+        description="MDP discovery -> (discretizzazione) -> RDDL encoding -> PROST / JaxPlan")
     p.add_argument("--dataset", required=True, choices=DATASETS)
+    p.add_argument("--encoding", choices=["prost", "jax"], default="prost",
+                   help="prost: encoding_init.py (con discretizzazione); "
+                        "jax: encoding_jax.py (tabellare, senza discretizzazione)")
+    p.add_argument("--planner", choices=["prost", "jax"], default=None,
+                   help="planner da eseguire (default: uguale a --encoding)")
     p.add_argument("--k", type=int, default=10, help="numero di cluster (k-means)")
     p.add_argument("--state-abstraction", default="partial_k_means",
                    help="tipo di astrazione (default: partial_k_means)")
@@ -163,6 +228,17 @@ def main():
                    help="primo argomento di prost.sh (default: 1)")
     p.add_argument("--prost-config", default="[PROST -s 1 -se [IPC2014]]",
                    help="secondo argomento di prost.sh")
+    p.add_argument("--horizon", type=int, default=40,
+                   help="orizzonte dell'istanza (solo --encoding jax)")
+    p.add_argument("--encoding-jax-args", nargs=argparse.REMAINDER, default=[],
+                   help="opzioni extra passate a encoding_jax.py, da mettere in fondo "
+                        "(es. --encoding-jax-args --step-cost 12 --rt-rewards 10 5 -5)")
+    p.add_argument("--jax-python", default=JAXPLAN_PYTHON,
+                   help="interprete Python con pyRDDLGym-jax "
+                        "(default: $JAXPLAN_PYTHON, altrimenti quello corrente)")
+    p.add_argument("--jax-config", default="default",
+                   help="config JaxPlan: 'default', 'fast' o il path di un file .cfg")
+    p.add_argument("--seed", type=int, default=None, help="seed dell'episodio JaxPlan")
     p.add_argument("--skip-discovery", action="store_true",
                    help="salta la discovery e riusa i csv già presenti")
     p.add_argument("--skip-discretize", action="store_true",
@@ -170,11 +246,21 @@ def main():
     p.add_argument("--skip-encoding", action="store_true",
                    help="salta l'encoding e riusa i .rddl già presenti")
     args = p.parse_args()
+    args.planner = args.planner or args.encoding
+    if args.encoding == "jax" and args.planner == "prost":
+        p.error("--encoding jax con --planner prost non è supportato: PROST non gestisce "
+                "i fluent a valori oggetto né il blocco termination del dominio tabellare")
+    if args.encoding == "prost" and args.planner == "jax":
+        print("[ATTENZIONE] JaxPlan sul dominio di encoding_init.py (uno stato booleano "
+              "per stato astratto): la compilazione può essere molto lenta.")
     args.k = str(args.k)
     args.quantiles = str(args.quantiles)
+    args.horizon = str(args.horizon)
 
     base = Path(args.outdir) / short_name(args.dataset)
-    mdp_dir, enc_dir, prost_res_dir = base / "mdp", base / "encoding", base / "prost"
+    mdp_dir = base / "mdp"
+    enc_dir = base / ("encoding_jax" if args.encoding == "jax" else "encoding")
+    prost_res_dir, jax_res_dir = base / "prost", base / "jaxplan"
     # cartella dei file prodotti in precedenza (usata solo come fallback con gli skip)
     legacy = ROOT / "src" / "output" / short_name(args.dataset)
     for d in (mdp_dir, enc_dir):
@@ -183,11 +269,17 @@ def main():
     t0 = time.perf_counter()
     if not args.skip_discovery:
         step_discovery(args, mdp_dir)
-    if not args.skip_discretize:
-        step_discretize(args, mdp_dir, legacy)
-    if not args.skip_encoding:
-        step_encoding(args, mdp_dir, legacy, enc_dir)
-    step_prost(args, enc_dir, legacy, prost_res_dir)
+    if args.encoding == "prost":
+        if not args.skip_discretize:
+            step_discretize(args, mdp_dir, legacy)
+        if not args.skip_encoding:
+            step_encoding(args, mdp_dir, legacy, enc_dir)
+    elif not args.skip_encoding:
+        step_encoding_jax(args, mdp_dir, legacy, enc_dir)
+    if args.planner == "prost":
+        step_prost(args, enc_dir, legacy, prost_res_dir)
+    else:
+        step_jaxplan(args, enc_dir, legacy, jax_res_dir)
 
     print(f"\nFatto in {(time.perf_counter() - t0) / 60:.2f} minuti. Output in {base}")
 
