@@ -29,7 +29,7 @@ intoRDDL/
 ├── Dockerfile            # project image, extends the PROST base image and adds JaxPlan
 ├── requirements.txt
 ├── .dockerignore
-├── configs/              # JaxPlan configurations (jaxplan.cfg, jaxplan_fast.cfg)
+├── configs/              # JaxPlan configurations 
 └── src/
     ├── mdp_discovery.py  # MDP discovery
     ├── discretize.py     # state discretization
@@ -117,7 +117,6 @@ You can also run only some of the steps, instead of the entire pipeline, by addi
 | `--planner`             | same as `--encoding`           | `prost` or `jax` (JaxPlan). `--encoding jax --planner prost` is not supported |
 | `--horizon`             | `20` (prost), `40` (jax)       | Horizon of the RDDL instance                                       |
 | `--encoding-jax-args`   | (none)                         | Extra options for `encoding_jax.py`, must come last (e.g. `--encoding-jax-args --step-cost 12`) |
-| `--jax-config`          | `fast`                         | JaxPlan config: `fast` (`configs/jaxplan_fast.cfg`), `default` (`configs/jaxplan.cfg`) or a `.cfg` path |
 | `--jax-python`          | `$JAXPLAN_PYTHON`              | Python interpreter with pyRDDLGym-jax (set in the image to `/opt/jaxplan/bin/python`) |
 | `--seed`                | (none)                         | Seed of the JaxPlan episode                                        |
 | `--k`                   | `10`                           | Number of clusters used for state abstraction                      |
@@ -158,13 +157,6 @@ Example: tabular encoding solved with JaxPlan.
 ```bash
 docker run --rm -v "$(pwd)/output:/app/output" intorddl \
   --dataset bpi12_preprocessed --encoding jax --init-state 0
-```
-
-Outside Docker, point `--jax-python` to a Python >= 3.12 environment with pyRDDLGym-jax installed:
-
-```powershell
-python main.py --dataset bpi12_preprocessed --encoding jax --skip-discovery --init-state 0 `
-  --jax-python C:/path/to/pyRDDLGym-jax/venv/Scripts/python.exe
 ```
 
 ## Running the steps manually
