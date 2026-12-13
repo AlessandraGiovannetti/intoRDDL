@@ -4,29 +4,38 @@ This repository provides an **integrated tool** for:
 
 - Discovering an **MDP** from event logs by using [ProcessPilot](https://github.com/vsonnemans15/Process_Pilot)
 - Generating **RDDL domains and instances** from the discovered MDP
-- Solving them with the [PROST](https://github.com/prost-planner/prost) planner to generate prescriptive interventions
+- Solving them with the [PROST](https://github.com/pyrddlgym-project/pyRDDLGym-prost.git) planner or [JaxPlan](https://github.com/pyrddlgym-project/pyRDDLGym-jax.git) to generate prescriptive interventions
 
-Everything runs inside a single Docker container, so PROST does not have to be launched from a separate container.
+Everything runs inside a single Docker container, so PROST and JAX do not have to be launched from a separate container.
 
 ## Pipeline
 
 1. **MDP discovery**: states, actions and transition probabilities are discovered from the event log, with optional state abstraction.
-2. **Discretization**: the described states are discretized (quantile-based).
-3. **RDDL encoding**: the discretized states and the transitions are encoded into an RDDL domain and instance.
-4. **Planning**: PROST is run on the generated domain and instance.
+2. **Discretization** (`--encoding prost` only): the described states are discretized (quantile-based).
+3. **RDDL encoding**, chosen with `--encoding`:
+   - `prost` (default): the discretized states and the transitions are encoded into a ground RDDL domain and instance, with one boolean fluent per abstract state;
+   - `jax`: the described (non-discretized) states and the transitions are encoded into a tabular RDDL domain, where the current state is a single object-valued fluent and transition probabilities and attributes are non-fluent tables filled in the instance. 
+4. **Planning**, chosen with `--planner` (default: same as `--encoding`):
+   - `prost`: PROST is run on the generated domain and instance;
+   - `jax`: JaxPlan is run on the generated domain and instance, in a separate Python 3.12 environment.
+
+   The tabular encoding can only be solved with JaxPlan, since PROST does not support object-valued fluents or the `termination` block.
 
 ## Repository structure
 
 ```
 intoRDDL/
-├── main.py               # pipeline entry point (discovery -> discretization -> encoding -> PROST)
-├── Dockerfile            # project image, extends the PROST base image
+├── main.py               # pipeline entry point (discovery -> encoding -> PROST / JaxPlan)
+├── Dockerfile            # project image, extends the PROST base image and adds JaxPlan
 ├── requirements.txt
 ├── .dockerignore
+├── configs/              # JaxPlan configurations (jaxplan.cfg, jaxplan_fast.cfg)
 └── src/
     ├── mdp_discovery.py  # MDP discovery
     ├── discretize.py     # state discretization
-    ├── encoding_init.py  # MDP -> RDDL encoding
+    ├── encoding_init.py  # MDP -> ground RDDL encoding (for PROST)
+    ├── encoding_jax.py   # MDP -> tabular RDDL encoding (for JaxPlan)
+    ├── run_jax.py        # runs JaxPlan on a domain/instance
     ├── Preprocessing/    # preprocessing of the event logs
     ├── input/            # preprocessed event logs: <dataset>.csv
     └── ProcessPilot/     # git submodule
