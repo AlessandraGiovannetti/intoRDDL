@@ -184,23 +184,12 @@ python src/encoding_init.py \
     --states output/sepsis/mdp/mdp_states_discretized.csv \
     --transitions output/sepsis/mdp/mdp_transitions.csv \
     --include-attributes --outdir output/sepsis/encoding
+
+python src/encoding_jax.py \
+    --indir output/sepsis/mdp --outdir output/sepsis/encoding_jax \
+    --dataset sepsis --init-state 0 --horizon 40
 ```
 
 In `discretize.py` the dataset is given by its short name (`rtf`, `sepsis`, `bpi12`, `permit`, `intDecl`).
 
-For the tabular encoding, discretization is skipped and `encoding_jax.py` reads the described states directly. The resulting domain can then be solved with `run_jax.py`, which must be run with a Python >= 3.12 environment where pyRDDLGym-jax is installed:
-
-```bash
-python src/encoding_jax.py \
-    --indir output/sepsis/mdp --outdir output/sepsis/encoding_jax \
-    --dataset sepsis --init-state 0 --horizon 40
-
-python src/run_jax.py \
-    --domain output/sepsis/encoding_jax/domain.rddl \
-    --instance output/sepsis/encoding_jax/instance.rddl \
-    --config configs/jaxplan.cfg --outdir output/sepsis/jaxplan
-```
-
-`encoding_jax.py` takes the same dataset short names, which select the remaining-time thresholds; `--dataset` can be omitted when the input folder name already contains it.
-
-PROST is only available inside the container, while JaxPlan can also be run outside it.
+PROST and JaxPaln are only available inside the container.
