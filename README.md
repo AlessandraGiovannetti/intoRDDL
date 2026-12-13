@@ -192,4 +192,4 @@ python src/encoding_jax.py \
 
 In `discretize.py` the dataset is given by its short name (`rtf`, `sepsis`, `bpi12`, `permit`, `intDecl`).
 
-PROST and JaxPaln are only available inside the container.
+PROST and JaxPlan are only available inside the container.
