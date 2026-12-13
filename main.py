@@ -240,8 +240,9 @@ def main():
     p.add_argument("--jax-python", default=JAXPLAN_PYTHON,
                    help="interprete Python con pyRDDLGym-jax "
                         "(default: $JAXPLAN_PYTHON, altrimenti quello corrente)")
-    p.add_argument("--jax-config", default="default",
-                   help="config JaxPlan: 'default', 'fast' o il path di un file .cfg")
+    p.add_argument("--jax-config", default="fast",
+                   help="config JaxPlan: 'fast' (configs/jaxplan_fast.cfg, default), "
+                        "'default' (configs/jaxplan.cfg) o il path di un file .cfg")
     p.add_argument("--seed", type=int, default=None, help="seed dell'episodio JaxPlan")
     p.add_argument("--skip-discovery", action="store_true",
                    help="salta la discovery e riusa i csv già presenti")
