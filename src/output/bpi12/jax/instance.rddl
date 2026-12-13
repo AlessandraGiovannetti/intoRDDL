@@ -3302,7 +3302,7 @@ instance mdp_process_inst {
     non-fluents = mdp_process_domain_nf;
 
     init-state {
-        cur = @s0;
+        cur = @s36;
     };
 
     max-nondef-actions = 1;

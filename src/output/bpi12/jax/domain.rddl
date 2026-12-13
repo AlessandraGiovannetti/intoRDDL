@@ -44,7 +44,6 @@ domain mdp_process_domain {
     reward = if (~TERMINAL(cur)) then (
               TERMINAL_BONUS * (if (TERMINAL(cur')) then 1.0 else 0.0)
             - INVALID_PENALTY * (1.0 - sum_{?a : activity}[ do(?a) * VALID(cur, ?a) ])
-            - 0.0001 * REMAINING_TIME_MINUTES(cur')
         ) else 0.0;
 
     // only actions observed in the log from the current state are allowed

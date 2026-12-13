@@ -1,5 +1,4 @@
-reward, horizon1, horizon2, horizon3
-planning1, 10.557, 16.235, 29.081
-planning2, 9.957, 11.072, 16.125
-planning3, 10.394, 11.661, 24.175
-102.50
+planner, preprocessing, horizon1, horizon2, horizon3
+PROST, 168.5, 10.4, 11.7, 24.2
+JAX, 168.5, 24.2, 44.9, 86.4
+JAX_T (steps), 168.5, 9.3 (2), 20.6 (3), 17.0(4)

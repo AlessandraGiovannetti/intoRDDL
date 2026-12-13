@@ -1,5 +1,4 @@
-horizon, horizon1, horizon2, horizon3
-Final-State-Based, 52.911, 69.580, 90.159
-Temporal Efficiency,54.837, 74.304, 97.296 
-Final-State and Time, 59.292, 70.605, 98.142
-87.52
+planner, preprocessing, horizon1, horizon2, horizon3
+PROST, 175.8, 59.3, 70.6, 98.1
+JAX, 175.8, 19.7, 32.1, 55.6
+JAX_T (steps), 175.8, 12.5 (9), 17.2 (14), 52.7 (16)
