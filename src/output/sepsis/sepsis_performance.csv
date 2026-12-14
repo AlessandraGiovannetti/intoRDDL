@@ -1,4 +1,4 @@
-planner, preprocessing, horizon1, horizon2, horizon3
-PROST, 32.1, 11.7, 17.9, 34.1
-JAX, 32.1, 4.7, 9.5, 15.0
-JAX_T (steps), 32.1, 4.1 (6), 7.6 (8), 10.0 (11)
+planner, preprocessing, horizon1(mean-std), horizon2(mean-std), horizon3(mean-std)
+PROST, 32.1, 11.7-1.8, 17.9-2.5, 34.1-3.0
+JAX, 32.1, 4.7-1.1, 9.5-1.6, 15.0-1.1
+JAX_T (steps), 32.1, 4.1-1.7 (6), 7.6-1.8 (8), 10.0-6.6 (11)
